@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Admin - ScreenShield</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep: #0a0e17;
+            --bg-card: #111827;
+            --bg-surface: #1a2332;
+            --accent: #22d3ee;
+            --accent-dim: rgba(34, 211, 238, 0.12);
+            --danger: #f43f5e;
+            --danger-dim: rgba(244, 63, 94, 0.12);
+            --success: #34d399;
+            --success-dim: rgba(52, 211, 153, 0.12);
+            --warning: #fbbf24;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(148, 163, 184, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+        /* ─── Auth Screen ─── */
+        #auth-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .auth-card h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-card p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ─── App Layout ─── */
+        #app { display: none; }
+
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .header-actions { display: flex; gap: 0.75rem; align-items: center; }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            height: calc(100vh - 61px);
+        }
+
+        /* ─── Post List ─── */
+        .sidebar {
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--bg-deep);
+            z-index: 10;
+        }
+
+        .sidebar-header h2 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .post-list { flex: 1; }
+
+        .post-item {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .post-item:hover { background: var(--bg-card); }
+        .post-item.active { background: var(--accent-dim); }
+
+        .post-item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .post-item-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 100px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-published { background: var(--success-dim); color: var(--success); }
+        .badge-draft { background: var(--bg-surface); color: var(--text-muted); }
+
+        .post-item-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .empty-list {
+            padding: 3rem 1.25rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* ─── Editor ─── */
+        .editor {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .editor-placeholder {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .editor-placeholder svg { opacity: 0.3; }
+
+        .editor-form {
+            padding: 2rem;
+            display: none;
+            flex-direction: column;
+            gap: 1.25rem;
+            max-width: 800px;
+        }
+
+        .editor-form.visible { display: flex; }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 0.7rem 0.875rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        input:focus, textarea:focus {
+            border-color: rgba(34, 211, 238, 0.4);
+        }
+
+        textarea { resize: vertical; min-height: 400px; font-size: 0.875rem; line-height: 1.6; }
+
+        textarea#content { font-family: 'SFMono-Regular', Consolas, monospace; }
+
+        .char-count {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: right;
+            margin-top: -0.25rem;
+        }
+
+        .char-count.over { color: var(--danger); }
+
+        /* Toggle */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.875rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .toggle-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .toggle-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toggle input { opacity: 0; width: 0; height: 0; }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: var(--bg-surface);
+            border-radius: 24px;
+            transition: 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .toggle-slider:before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 3px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--text-muted);
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .toggle input:checked + .toggle-slider { background: rgba(34, 211, 238, 0.15); border-color: rgba(34, 211, 238, 0.4); }
+        .toggle input:checked + .toggle-slider:before { transform: translateX(20px) translateY(-50%); background: var(--accent); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            border-radius: 7px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            transition: opacity 0.2s;
+            text-decoration: none;
+        }
+
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn:not(:disabled):hover { opacity: 0.85; }
+
+        .btn-primary { background: var(--accent); color: #0a0e17; }
+        .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-danger { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(244, 63, 94, 0.2); }
+        .btn-ghost { background: transparent; color: var(--text-muted); }
+        .btn-seo { background: rgba(251, 191, 36, 0.12); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.25); }
+
+        .editor-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .editor-status {
+            flex: 1;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.success { background: var(--success-dim); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.2); }
+        .toast.error { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(244, 63, 94, 0.2); }
+
+        /* View post link */
+        .view-post-link {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .view-post-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- Auth Screen -->
+    <div id="auth-screen">
+        <div class="auth-card">
+            <h1>Blog Admin</h1>
+            <p>Enter the admin password to continue.</p>
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label for="admin-password">Admin Password</label>
+                <input type="password" id="admin-password" placeholder="Enter admin secret" autocomplete="current-password">
+            </div>
+            <button class="btn btn-primary" id="auth-btn" style="width: 100%; justify-content: center;" onclick="authenticate()">
+                Sign In
+            </button>
+            <div id="auth-error" style="color: var(--danger); font-size: 0.8rem; margin-top: 0.75rem; display: none;">
+                Incorrect password. Try again.
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app">
+        <header>
+            <span class="header-logo">ScreenShield Blog Admin</span>
+            <div class="header-actions">
+                <button class="btn btn-seo" id="ping-btn" onclick="pingSearchEngines()">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    Ping Search Engines
+                </button>
+                <a href="/blog" target="_blank" class="btn btn-ghost">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                    View Blog
+                </a>
+                <button class="btn btn-secondary" onclick="logout()">Sign Out</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Sidebar: Post List -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Posts</h2>
+                    <button class="btn btn-primary" onclick="newPost()">
+                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        New Post
+                    </button>
+                </div>
+                <div class="post-list" id="post-list">
+                    <div class="empty-list">Loading posts...</div>
+                </div>
+            </aside>
+
+            <!-- Editor -->
+            <main class="editor">
+                <div class="editor-placeholder" id="editor-placeholder">
+                    <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                    <p>Select a post to edit or create a new one</p>
+                </div>
+
+                <form class="editor-form" id="editor-form" onsubmit="savePost(event)">
+                    <div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+                            <h2 id="editor-heading" style="font-size: 1.1rem;">New Post</h2>
+                            <a id="view-post-btn" href="#" target="_blank" class="view-post-link" style="display: none;">
+                                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                </svg>
+                                View post
+                            </a>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="title">Title *</label>
+                            <input type="text" id="title" placeholder="How to Screen for Denied Parties" required maxlength="255">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="meta-description">Meta Description (SEO)</label>
+                            <input type="text" id="meta-description" placeholder="150-160 char summary for search engines..." maxlength="500">
+                            <div class="char-count" id="meta-char-count">0 / 160</div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="content">Content (Markdown)</label>
+                            <textarea id="content" placeholder="Write your post in Markdown...&#10;&#10;## Introduction&#10;&#10;..."></textarea>
+                        </div>
+
+                        <div class="toggle-row" style="margin-bottom: 1rem;">
+                            <div>
+                                <div class="toggle-label">Publish post</div>
+                                <div class="toggle-sub">Published posts are visible on /blog</div>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="published">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="editor-actions">
+                            <span class="editor-status" id="editor-status"></span>
+                            <button type="button" class="btn btn-danger" id="delete-btn" style="display: none;" onclick="deletePost()">
+                                Delete
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="save-btn">Save Post</button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let adminSecret = null;
+        let posts = [];
+        let editingId = null;
+
+        // ─── Auth ─────────────────────────────────────────────────────────────
+
+        function getStoredSecret() {
+            return sessionStorage.getItem('admin_secret');
+        }
+
+        async function authenticate() {
+            const password = document.getElementById('admin-password').value.trim();
+            if (!password) return;
+
+            const btn = document.getElementById('auth-btn');
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-admin-secret': password },
+                    body: JSON.stringify({})
+                });
+
+                if (res.ok) {
+                    adminSecret = password;
+                    sessionStorage.setItem('admin_secret', password);
+                    showApp();
+                } else {
+                    document.getElementById('auth-error').style.display = 'block';
+                    btn.textContent = 'Sign In';
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                document.getElementById('auth-error').style.display = 'block';
+                btn.textContent = 'Sign In';
+                btn.disabled = false;
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('admin_secret');
+            location.reload();
+        }
+
+        function showApp() {
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            loadPosts();
+        }
+
+        // Auto-login if session stored
+        const stored = getStoredSecret();
+        if (stored) {
+            adminSecret = stored;
+            showApp();
+        }
+
+        // Enter key in password field
+        document.getElementById('admin-password').addEventListener('keydown', e => {
+            if (e.key === 'Enter') authenticate();
+        });
+
+        // ─── API ──────────────────────────────────────────────────────────────
+
+        function apiHeaders() {
+            return { 'Content-Type': 'application/json', 'x-admin-secret': adminSecret };
+        }
+
+        async function loadPosts() {
+            const listEl = document.getElementById('post-list');
+            try {
+                const res = await fetch('/api/admin/blog', { headers: apiHeaders() });
+                if (!res.ok) throw new Error('Failed');
+                const data = await res.json();
+                posts = data.posts || [];
+                renderPostList();
+            } catch (err) {
+                listEl.innerHTML = '<div class="empty-list">Failed to load posts</div>';
+            }
+        }
+
+        function renderPostList() {
+            const listEl = document.getElementById('post-list');
+            if (!posts.length) {
+                listEl.innerHTML = '<div class="empty-list">No posts yet. Create your first one!</div>';
+                return;
+            }
+
+            listEl.innerHTML = posts.map(post => `
+                <div class="post-item ${editingId === post.id ? 'active' : ''}"
+                     onclick="editPost(${post.id})">
+                    <div class="post-item-header">
+                        <span class="post-item-title">${escapeHtml(post.title)}</span>
+                        <span class="badge ${post.published ? 'badge-published' : 'badge-draft'}">
+                            ${post.published ? 'Live' : 'Draft'}
+                        </span>
+                    </div>
+                    <div class="post-item-date">${formatDate(post.created_at)}</div>
+                </div>
+            `).join('');
+        }
+
+        // ─── Editor ───────────────────────────────────────────────────────────
+
+        function newPost() {
+            editingId = null;
+            document.getElementById('editor-heading').textContent = 'New Post';
+            document.getElementById('title').value = '';
+            document.getElementById('meta-description').value = '';
+            document.getElementById('content').value = '';
+            document.getElementById('published').checked = false;
+            document.getElementById('delete-btn').style.display = 'none';
+            document.getElementById('view-post-btn').style.display = 'none';
+            document.getElementById('editor-status').textContent = '';
+            document.getElementById('editor-placeholder').style.display = 'none';
+            document.getElementById('editor-form').classList.add('visible');
+            document.getElementById('title').focus();
+            updateCharCount();
+            renderPostList();
+        }
+
+        function editPost(id) {
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+
+            editingId = id;
+            document.getElementById('editor-heading').textContent = 'Edit Post';
+            document.getElementById('title').value = post.title;
+            document.getElementById('meta-description').value = post.meta_description || '';
+            document.getElementById('published').checked = post.published;
+            document.getElementById('delete-btn').style.display = 'inline-flex';
+            document.getElementById('editor-status').textContent = `Last saved ${formatDate(post.updated_at)}`;
+
+            const viewBtn = document.getElementById('view-post-btn');
+            if (post.published) {
+                viewBtn.href = `/blog/${post.slug}`;
+                viewBtn.style.display = 'inline-flex';
+            } else {
+                viewBtn.style.display = 'none';
+            }
+
+            // Load full content
+            fetch(`/api/admin/blog/${id}/content`, { headers: apiHeaders() })
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('content').value = data.content || '';
+                })
+                .catch(() => {
+                    // Fallback: content might be in list
+                    document.getElementById('content').value = post.content || '';
+                });
+
+            document.getElementById('editor-placeholder').style.display = 'none';
+            document.getElementById('editor-form').classList.add('visible');
+            updateCharCount();
+            renderPostList();
+        }
+
+        function cancelEdit() {
+            editingId = null;
+            document.getElementById('editor-form').classList.remove('visible');
+            document.getElementById('editor-placeholder').style.display = 'flex';
+            renderPostList();
+        }
+
+        async function savePost(event) {
+            event.preventDefault();
+            const btn = document.getElementById('save-btn');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            const payload = {
+                title: document.getElementById('title').value.trim(),
+                content: document.getElementById('content').value,
+                meta_description: document.getElementById('meta-description').value.trim(),
+                published: document.getElementById('published').checked
+            };
+
+            try {
+                let res;
+                if (editingId) {
+                    res = await fetch(`/api/admin/blog/${editingId}`, {
+                        method: 'PUT',
+                        headers: apiHeaders(),
+                        body: JSON.stringify(payload)
+                    });
+                } else {
+                    res = await fetch('/api/admin/blog', {
+                        method: 'POST',
+                        headers: apiHeaders(),
+                        body: JSON.stringify(payload)
+                    });
+                }
+
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Failed to save');
+
+                const post = data.post;
+                editingId = post.id;
+
+                // Update local posts list
+                const idx = posts.findIndex(p => p.id === post.id);
+                if (idx >= 0) {
+                    posts[idx] = post;
+                } else {
+                    posts.unshift(post);
+                }
+
+                document.getElementById('editor-heading').textContent = 'Edit Post';
+                document.getElementById('delete-btn').style.display = 'inline-flex';
+                document.getElementById('editor-status').textContent = `Saved ${formatDate(post.updated_at)}`;
+
+                const viewBtn = document.getElementById('view-post-btn');
+                if (post.published) {
+                    viewBtn.href = `/blog/${post.slug}`;
+                    viewBtn.style.display = 'inline-flex';
+                } else {
+                    viewBtn.style.display = 'none';
+                }
+
+                renderPostList();
+                showToast('Post saved!', 'success');
+            } catch (err) {
+                showToast(err.message || 'Failed to save post', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Post';
+            }
+        }
+
+        async function deletePost() {
+            if (!editingId) return;
+            const post = posts.find(p => p.id === editingId);
+            if (!confirm(`Delete "${post?.title || 'this post'}"? This cannot be undone.`)) return;
+
+            try {
+                const res = await fetch(`/api/admin/blog/${editingId}`, {
+                    method: 'DELETE',
+                    headers: apiHeaders()
+                });
+
+                if (!res.ok) throw new Error('Failed to delete');
+
+                posts = posts.filter(p => p.id !== editingId);
+                editingId = null;
+                document.getElementById('editor-form').classList.remove('visible');
+                document.getElementById('editor-placeholder').style.display = 'flex';
+                renderPostList();
+                showToast('Post deleted', 'success');
+            } catch (err) {
+                showToast('Failed to delete post', 'error');
+            }
+        }
+
+        // ─── Char count ───────────────────────────────────────────────────────
+
+        function updateCharCount() {
+            const val = document.getElementById('meta-description').value;
+            const count = val.length;
+            const el = document.getElementById('meta-char-count');
+            el.textContent = `${count} / 160`;
+            el.classList.toggle('over', count > 160);
+        }
+
+        document.getElementById('meta-description').addEventListener('input', updateCharCount);
+
+        // ─── Helpers ──────────────────────────────────────────────────────────
+
+        function formatDate(iso) {
+            return new Date(iso).toLocaleDateString('en-US', {
+                month: 'short', day: 'numeric', year: 'numeric'
+            });
+        }
+
+        function escapeHtml(str) {
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
+        }
+
+        let toastTimer;
+        function showToast(message, type) {
+            const el = document.getElementById('toast');
+            el.textContent = message;
+            el.className = `toast ${type} show`;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+        }
+
+        // ─── SEO Ping ─────────────────────────────────────────────────────────
+
+        async function pingSearchEngines() {
+            const btn = document.getElementById('ping-btn');
+            btn.disabled = true;
+            btn.textContent = 'Pinging...';
+
+            try {
+                const res = await fetch('/api/ping-search-engines');
+                const data = await res.json();
+
+                if (data.success) {
+                    const g = data.results?.google;
+                    const i = data.results?.indexNow;
+                    const googleOk = g?.ok ? '✓' : '✗';
+                    const indexNowOk = i?.ok ? '✓' : '✗';
+                    showToast(`Google ${googleOk}  Bing/IndexNow ${indexNowOk}`, g?.ok && i?.ok ? 'success' : 'error');
+                } else {
+                    showToast('Ping failed: ' + (data.error || 'unknown error'), 'error');
+                }
+            } catch (err) {
+                showToast('Ping error: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Ping Search Engines';
+            }
+        }
+    </script>
+</body>
+</html>

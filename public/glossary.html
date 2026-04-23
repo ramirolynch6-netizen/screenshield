@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Export Compliance Glossary — Key Terms Defined | ScreenShield</title>
+    <meta name="description" content="Definitions for essential export compliance terms: denied party screening, OFAC SDN list, EAR vs ITAR, ECCN, deemed export, and more. Plain-language explanations for SMBs.">
+    <meta name="keywords" content="denied party screening definition, OFAC SDN list explained, EAR vs ITAR difference, export compliance glossary, ECCN meaning, deemed export definition, BIS entity list explained">
+    <link rel="canonical" href="https://screenshield.dev/glossary">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Export Compliance Glossary — Key Terms Defined | ScreenShield">
+    <meta property="og:description" content="Definitions for essential export compliance terms: denied party screening, OFAC SDN list, EAR vs ITAR, ECCN, deemed export, and more.">
+    <meta property="og:url" content="https://screenshield.dev/glossary">
+    <meta property="og:site_name" content="ScreenShield">
+    <meta property="og:image" content="https://screenshield.dev/og-default.png">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Export Compliance Glossary — Key Terms Defined | ScreenShield">
+    <meta name="twitter:description" content="Plain-language definitions for denied party screening, OFAC, EAR, ITAR, ECCN, and 10 more export compliance terms.">
+    <meta name="twitter:image" content="https://screenshield.dev/og-default.png">
+
+    <!-- JSON-LD: FAQPage (rich results — FAQ dropdowns in Google SERPs) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is denied party screening?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Denied party screening is the process of checking customers, vendors, and business partners against US government watch lists to ensure they are not prohibited from receiving goods, services, or technology. US companies that export goods, software, or technology are expected to screen all foreign counterparties before completing a transaction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Consolidated Screening List (CSL)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Consolidated Screening List (CSL) is a single, unified list published by the US International Trade Administration that combines 11 export screening lists from multiple agencies including BIS (Department of Commerce), OFAC (Treasury), and the State Department. It contains over 25,400 entries and is the standard resource for US export compliance screening."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is OFAC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OFAC stands for the Office of Foreign Assets Control, a financial intelligence and enforcement agency within the US Department of the Treasury. It administers and enforces US economic and trade sanctions against countries, regimes, terrorists, arms dealers, drug traffickers, and other national security threats. OFAC's jurisdiction applies to all US persons and businesses, including those that do not export goods."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the SDN List?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The SDN List (Specially Designated Nationals and Blocked Persons List) is OFAC's primary sanctions list. It contains names of individuals, companies, vessels, and aircraft whose assets are blocked — meaning US persons are generally prohibited from doing business with anyone on this list. As of 2025, the SDN List contains over 12,000 entries, each with multiple aliases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the BIS Entity List?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The BIS Entity List is a list of foreign individuals, companies, and organizations subject to specific export license requirements because they pose a risk of diverting US exports to weapons programs or other prohibited end-uses. It is maintained by the Bureau of Industry and Security (BIS) within the Department of Commerce. License applications for Entity List parties are typically reviewed with a presumption of denial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is EAR in export compliance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EAR stands for the Export Administration Regulations, a set of rules administered by the Bureau of Industry and Security (BIS) that control the export of commercial goods, software, and technology with potential military applications (dual-use items). EAR compliance applies to any US-origin item regardless of how it leaves the country. Violations can result in criminal penalties up to $1 million per violation and imprisonment up to 20 years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is ITAR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ITAR stands for the International Traffic in Arms Regulations, rules administered by the US State Department's Directorate of Defense Trade Controls (DDTC) that govern the export of defense articles, defense services, and related technical data on the US Munitions List (USML). ITAR is distinct from EAR: ITAR covers items specifically designed for military applications, while EAR covers commercial dual-use goods. Registration with DDTC is mandatory for any US company that manufactures, exports, or brokers ITAR-controlled items."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Denied Persons List (DPL)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Denied Persons List (DPL) is a BIS list of individuals and entities that have been denied export privileges following a violation of the Export Administration Regulations. US persons are prohibited from participating in any export transaction involving a denied person, even indirectly. The DPL is one of the 11 lists included in the Consolidated Screening List."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Unverified List (UVL)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Unverified List (UVL) is a BIS list of foreign parties whose bona fides could not be verified in prior export transactions, typically because an end-use check could not be completed. Exporters must obtain a UVL statement from these parties before exporting items under EAR license exceptions. UVL placement is a yellow flag and a precursor to potential Entity List designation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Military End User (MEU) List?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Military End User (MEU) List is a BIS list that identifies specific foreign persons — primarily in China, Russia, and Venezuela — that have been identified as military end users. Exports of items controlled under certain ECCNs to MEU parties for military end use require a license even if those items would otherwise qualify for a license exception."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an ECCN (Export Control Classification Number)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An ECCN (Export Control Classification Number) is a five-character alphanumeric code used in the Commerce Control List (CCL) to classify dual-use goods, software, and technology subject to EAR controls. Knowing your product's ECCN tells you whether you need an export license, which countries you can ship to freely, and which license exceptions apply. Items not on the CCL are designated EAR99."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an HTS code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An HTS (Harmonized Tariff Schedule) code is a 10-digit number used by US Customs and Border Protection (CBP) to classify imported goods for duty assessment, trade statistics, and enforcement of US trade laws. HTS codes are based on the international Harmonized System used by over 200 countries. The wrong HTS code can result in incorrect duty assessment, customs penalties, and delayed shipments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a deemed export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A deemed export occurs when controlled technology or source code is released — orally, visually, or through access — to a foreign national inside the United States. Under EAR, this release is treated as an export to the person's home country. A company can violate export control laws without a single physical shipment by giving a foreign employee access to controlled technical data, CAD files, or source code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Voluntary Self-Disclosure (VSD)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voluntary Self-Disclosure (VSD) is the formal process by which companies or individuals proactively report export control violations to BIS or OFAC before being discovered. VSD is a significant mitigating factor in penalty determinations — OFAC's penalty guidelines can reduce penalties by 50% or more for timely and complete VSDs. The strong consensus among compliance professionals is to disclose, as penalties for discovered violations can be many times higher than for disclosed ones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an End-Use Certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An End-Use Certificate (EUC) is a document signed by an importer or end user that describes how controlled goods or technology will be used and confirms they will not be re-exported to unauthorized parties. End-Use Certificates are a core element of export compliance documentation — they create an auditable record of due diligence and shift some legal risk to the importer if they misuse the goods."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- JSON-LD: DefinedTermSet -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "DefinedTermSet",
+      "name": "Export Compliance Glossary",
+      "description": "Plain-language definitions of key US export compliance and trade control terms for small and mid-size businesses.",
+      "url": "https://screenshield.dev/glossary",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ScreenShield",
+        "url": "https://screenshield.dev"
+      },
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Denied Party Screening",
+          "url": "https://screenshield.dev/glossary#denied-party-screening",
+          "description": "The process of checking customers, vendors, and business partners against US government watch lists to ensure they are not prohibited from receiving goods, services, or technology."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Consolidated Screening List (CSL)",
+          "url": "https://screenshield.dev/glossary#consolidated-screening-list",
+          "description": "A single, unified list published by the US government that combines 11 export screening lists from multiple agencies including BIS, OFAC, and the State Department."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "OFAC",
+          "url": "https://screenshield.dev/glossary#ofac",
+          "description": "The Office of Foreign Assets Control, a division of the US Treasury Department that administers and enforces economic and trade sanctions."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "SDN List",
+          "url": "https://screenshield.dev/glossary#sdn-list",
+          "description": "The Specially Designated Nationals and Blocked Persons List, published by OFAC. US persons are generally prohibited from doing business with anyone on this list."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "BIS Entity List",
+          "url": "https://screenshield.dev/glossary#bis-entity-list",
+          "description": "A list of foreign individuals, companies, and organizations subject to specific export license requirements because they pose a risk of diverting US exports to weapons programs or other prohibited end-uses."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "EAR",
+          "url": "https://screenshield.dev/glossary#ear",
+          "description": "The Export Administration Regulations, a set of rules administered by the Bureau of Industry and Security (BIS) that control the export of commercial goods, software, and technology with potential military applications."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "ITAR",
+          "url": "https://screenshield.dev/glossary#itar",
+          "description": "The International Traffic in Arms Regulations, rules administered by the State Department's Directorate of Defense Trade Controls (DDTC) that govern the export of defense articles and defense services."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Denied Persons List (DPL)",
+          "url": "https://screenshield.dev/glossary#denied-persons-list",
+          "description": "A BIS list of individuals and entities that have been denied export privileges, typically following a violation of the Export Administration Regulations."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Unverified List (UVL)",
+          "url": "https://screenshield.dev/glossary#unverified-list",
+          "description": "A BIS list of foreign parties whose bona fides could not be verified in prior export transactions. Exports to UVL parties require extra due diligence and certain license exceptions are unavailable."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Military End User (MEU) List",
+          "url": "https://screenshield.dev/glossary#military-end-user-list",
+          "description": "A BIS list of foreign persons identified as military end users in countries of concern. Exports of specified items to MEU parties require a license."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Export Control Classification Number (ECCN)",
+          "url": "https://screenshield.dev/glossary#eccn",
+          "description": "A five-character alphanumeric code used in the Commerce Control List (CCL) to classify dual-use goods, software, and technology subject to EAR controls."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "HTS Code",
+          "url": "https://screenshield.dev/glossary#hts-code",
+          "description": "A Harmonized Tariff Schedule code — a 10-digit number used by US Customs to classify imported goods for duty assessment and trade statistics."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Deemed Export",
+          "url": "https://screenshield.dev/glossary#deemed-export",
+          "description": "The release of controlled technology or source code to a foreign national inside the United States, which is treated as an export to that person's home country under EAR and ITAR."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Voluntary Self-Disclosure (VSD)",
+          "url": "https://screenshield.dev/glossary#voluntary-self-disclosure",
+          "description": "A formal process by which companies or individuals proactively report export control violations to BIS or OFAC before being discovered. VSD is a significant mitigating factor in penalty determinations."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "End-Use Certificate",
+          "url": "https://screenshield.dev/glossary#end-use-certificate",
+          "description": "A document signed by an importer or end user that describes how controlled goods or technology will be used and confirms they will not be re-exported to unauthorized parties."
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep: #0a0e17;
+            --bg-card: #111827;
+            --bg-surface: #1a2332;
+            --accent: #22d3ee;
+            --accent-dim: rgba(34, 211, 238, 0.12);
+            --accent-glow: rgba(34, 211, 238, 0.25);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(148, 163, 184, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+
+        /* Nav */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 23, 0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+        .nav-cta {
+            background: var(--accent);
+            color: #0a0e17 !important;
+            padding: 0.45rem 1rem;
+            border-radius: 6px;
+            font-weight: 600 !important;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.9rem;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Jump links */
+        .jump-nav {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .jump-nav-inner {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+        }
+
+        .jump-nav-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .jump-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .jump-link {
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .jump-link:hover {
+            color: var(--accent);
+            border-color: rgba(34, 211, 238, 0.3);
+        }
+
+        /* Main content */
+        .glossary-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        /* Term card */
+        .term-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            scroll-margin-top: 5rem;
+        }
+
+        .term-card:target {
+            border-color: rgba(34, 211, 238, 0.4);
+            box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.15);
+        }
+
+        .term-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .term-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .term-anchor {
+            flex-shrink: 0;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+            margin-top: 0.2rem;
+        }
+
+        .term-anchor:hover {
+            color: var(--accent);
+            border-color: rgba(34, 211, 238, 0.25);
+        }
+
+        .term-definition {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.85rem;
+        }
+
+        .term-why {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .term-why strong {
+            color: var(--text-secondary);
+        }
+
+        .term-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .term-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.25rem 0.6rem;
+            border-radius: 5px;
+            background: var(--accent-dim);
+            transition: background 0.2s;
+        }
+
+        .term-link:hover {
+            background: rgba(34, 211, 238, 0.2);
+        }
+
+        /* CTA section */
+        .cta-section {
+            max-width: 900px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0.03) 100%);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-box p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.75rem;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #0a0e17;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a { color: var(--text-muted); text-decoration: none; }
+        footer a:hover { color: var(--text-secondary); }
+
+        @media (max-width: 640px) {
+            .term-header { flex-direction: column; }
+            .term-anchor { display: none; }
+            nav .nav-links { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">ScreenShield</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/blog">Blog</a>
+                <a href="/glossary" class="active">Glossary</a>
+                <a href="/screen" class="nav-cta">Screen a Party</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span class="hero-tag">Export Compliance</span>
+        <h1>Compliance Glossary</h1>
+        <p>Plain-language definitions of the terms every exporter, procurement team, and compliance officer needs to know. No law degree required.</p>
+    </header>
+
+    <!-- Jump navigation -->
+    <div class="jump-nav">
+        <div class="jump-nav-inner">
+            <div class="jump-nav-label">Jump to a term</div>
+            <div class="jump-links">
+                <a href="#denied-party-screening" class="jump-link">Denied Party Screening</a>
+                <a href="#consolidated-screening-list" class="jump-link">Consolidated Screening List (CSL)</a>
+                <a href="#ofac" class="jump-link">OFAC</a>
+                <a href="#sdn-list" class="jump-link">SDN List</a>
+                <a href="#bis-entity-list" class="jump-link">BIS Entity List</a>
+                <a href="#ear" class="jump-link">EAR</a>
+                <a href="#itar" class="jump-link">ITAR</a>
+                <a href="#denied-persons-list" class="jump-link">Denied Persons List (DPL)</a>
+                <a href="#unverified-list" class="jump-link">Unverified List (UVL)</a>
+                <a href="#military-end-user-list" class="jump-link">Military End User (MEU) List</a>
+                <a href="#eccn" class="jump-link">ECCN</a>
+                <a href="#hts-code" class="jump-link">HTS Code</a>
+                <a href="#deemed-export" class="jump-link">Deemed Export</a>
+                <a href="#voluntary-self-disclosure" class="jump-link">Voluntary Self-Disclosure (VSD)</a>
+                <a href="#end-use-certificate" class="jump-link">End-Use Certificate</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="glossary-section">
+
+        <!-- 1. Denied Party Screening -->
+        <div class="term-card" id="denied-party-screening">
+            <div class="term-header">
+                <h2 class="term-name">Denied Party Screening</h2>
+                <a href="#denied-party-screening" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                Denied party screening is the process of checking customers, suppliers, employees, and business partners against US government watch lists before completing a transaction. The goal is to confirm you are not doing business with someone who has been sanctioned, blacklisted, or had their export privileges revoked by OFAC, BIS, or the State Department.
+            </p>
+            <p class="term-definition">
+                Screening typically runs a party's name against lists like the SDN List, BIS Entity List, Denied Persons List, Unverified List, and others — collectively available via the <a href="#consolidated-screening-list" style="color: var(--accent);">Consolidated Screening List</a>. The process uses fuzzy name matching to catch slight spelling variations and aliases.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Transacting with a denied party — even unknowingly — can result in criminal charges, civil penalties up to $1 million per violation, and revocation of your export privileges. Every US company that exports goods, software, or technology, or that works with foreign entities, is expected to screen. <a href="/blog/cadence-bis-140m-penalty" class="term-link">See the Cadence $140M penalty →</a>
+            </div>
+            <div class="term-links">
+                <a href="/screen" class="term-link">
+                    <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Screen a name free
+                </a>
+                <a href="/blog/vendor-screening-checklist" class="term-link">
+                    <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    Vendor screening checklist
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. Consolidated Screening List -->
+        <div class="term-card" id="consolidated-screening-list">
+            <div class="term-header">
+                <h2 class="term-name">Consolidated Screening List (CSL)</h2>
+                <a href="#consolidated-screening-list" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                The Consolidated Screening List is a single data feed maintained by the US International Trade Administration (ITA) that combines 11 separate export screening lists from three federal agencies: the Department of Commerce (BIS), the Department of State, and the Department of the Treasury (OFAC).
+            </p>
+            <p class="term-definition">
+                The 11 lists included are: the SDN List, the Sectoral Sanctions Identifications (SSI) List, the Foreign Sanctions Evaders (FSE) List, the Palestinian Legislative Council List, the BIS Entity List, the Denied Persons List, the Unverified List, the Military End User List, the State Department Debarred Parties List, the Nonproliferation Sanctions List, and the AECA Debarred List.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Instead of checking 11 lists individually, the CSL gives you one place to query. ScreenShield screens against the full CSL — 25,400+ entries — in a single search with fuzzy matching to catch aliases and name variants.
+            </div>
+            <div class="term-links">
+                <a href="/screen" class="term-link">
+                    <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Screen against the full CSL
+                </a>
+            </div>
+        </div>
+
+        <!-- 3. OFAC -->
+        <div class="term-card" id="ofac">
+            <div class="term-header">
+                <h2 class="term-name">OFAC — Office of Foreign Assets Control</h2>
+                <a href="#ofac" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                OFAC is a financial intelligence and enforcement agency within the US Department of the Treasury. It administers and enforces US economic and trade sanctions against countries, regimes, terrorists, arms dealers, drug traffickers, and other national security threats.
+            </p>
+            <p class="term-definition">
+                OFAC's sanctions programs target specific countries (Cuba, Iran, North Korea, Syria, Russia) and thousands of designated individuals and entities worldwide. Its primary tool is the <a href="#sdn-list" style="color: var(--accent);">Specially Designated Nationals (SDN) List</a>. OFAC also maintains the Sectoral Sanctions Identifications (SSI) List for targeted sector-level restrictions on Russia, and several other program-specific lists.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> OFAC penalties apply to <em>all</em> US persons and businesses, regardless of whether you export goods. If you process payments, provide services, or work with any foreign counterparty, OFAC's jurisdiction applies. Civil penalties can reach the greater of $1 million or twice the transaction value per violation — with strict liability, meaning intent is irrelevant.
+            </div>
+        </div>
+
+        <!-- 4. SDN List -->
+        <div class="term-card" id="sdn-list">
+            <div class="term-header">
+                <h2 class="term-name">SDN List — Specially Designated Nationals and Blocked Persons</h2>
+                <a href="#sdn-list" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                The SDN List is OFAC's primary sanctions list. It contains names of individuals, companies, vessels, and aircraft whose assets are "blocked" — meaning US persons may not conduct transactions with them. As of 2025, the SDN List contains over 12,000 entries, with hundreds of aliases and variants per entry.
+            </p>
+            <p class="term-definition">
+                SDN designations can stem from many programs: terrorism, narcotics, weapons proliferation, cyber threats, human rights abuses, and country-specific programs. Entities owned 50% or more by an SDN are also subject to blocking even if not explicitly listed — this is known as the "50 percent rule."
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Doing business with an SDN — accepting their payment, shipping them goods, providing them services — is a strict liability offense. There is no "I didn't know" defense. Robust screening with name matching and alias detection is the only reliable protection.
+            </div>
+        </div>
+
+        <!-- 5. BIS Entity List -->
+        <div class="term-card" id="bis-entity-list">
+            <div class="term-header">
+                <h2 class="term-name">BIS Entity List</h2>
+                <a href="#bis-entity-list" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                The BIS Entity List is a list of foreign individuals, companies, research institutions, and government organizations that are subject to specific export license requirements because they have been deemed to pose an unacceptable risk of diverting US exports to weapons programs, military end-uses, or other activities contrary to US national security and foreign policy interests.
+            </p>
+            <p class="term-definition">
+                Maintained by the Bureau of Industry and Security (BIS) within the Department of Commerce, the Entity List assigns a specific license requirement and license review policy to each listed party. In most cases, license applications for Entity List parties are reviewed with a presumption of denial.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Exporting, re-exporting, or transferring any item subject to the EAR to an Entity List party without the required license is a violation. Enforcement actions against companies for Entity List violations have included fines exceeding $100 million. <a href="/blog/cadence-bis-140m-penalty" class="term-link">Read the Cadence case →</a>
+            </div>
+        </div>
+
+        <!-- 6. EAR -->
+        <div class="term-card" id="ear">
+            <div class="term-header">
+                <h2 class="term-name">EAR — Export Administration Regulations</h2>
+                <a href="#ear" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                The Export Administration Regulations (EAR) are a comprehensive set of rules issued by the Department of Commerce, Bureau of Industry and Security (BIS), that govern the export and re-export of most US commercial goods, software, and technology that have potential dual-use applications (civilian and military).
+            </p>
+            <p class="term-definition">
+                The EAR covers items on the Commerce Control List (CCL), classified by <a href="#eccn" style="color: var(--accent);">ECCN</a>, as well as all "EAR99" items (low-risk commercial goods not specifically classified). Even EAR99 items cannot be exported to sanctioned countries or denied parties.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> EAR compliance applies to any US-origin item — hardware, software, or technology — regardless of whether it leaves through a formal export process. Violations can result in criminal penalties of up to $1 million per violation and imprisonment up to 20 years.
+            </div>
+        </div>
+
+        <!-- 7. ITAR -->
+        <div class="term-card" id="itar">
+            <div class="term-header">
+                <h2 class="term-name">ITAR — International Traffic in Arms Regulations</h2>
+                <a href="#itar" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                The International Traffic in Arms Regulations (ITAR) are administered by the US State Department's Directorate of Defense Trade Controls (DDTC) and govern the export and import of defense articles, defense services, and related technical data listed on the US Munitions List (USML).
+            </p>
+            <p class="term-definition">
+                ITAR is distinct from EAR: ITAR covers items specifically designed or modified for military applications (weapons, military aircraft, targeting systems, explosives), while EAR covers commercial "dual-use" goods. ITAR has no de minimis exemption — any product with ITAR-controlled components is itself ITAR-controlled.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> ITAR registration is mandatory for any US company that manufactures, exports, or brokers ITAR-controlled items — even if no export has occurred yet. Sharing controlled technical data with a foreign national (even inside the US) constitutes a <a href="#deemed-export" style="color: var(--accent);">deemed export</a> requiring authorization. <a href="/blog/itar-compliance-small-manufacturers" class="term-link">ITAR guide for small manufacturers →</a>
+            </div>
+        </div>
+
+        <!-- 8. Denied Persons List -->
+        <div class="term-card" id="denied-persons-list">
+            <div class="term-header">
+                <h2 class="term-name">Denied Persons List (DPL)</h2>
+                <a href="#denied-persons-list" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                The Denied Persons List (DPL) is a BIS list of individuals and entities that have been denied export privileges following a violation of the Export Administration Regulations. Persons on the DPL are subject to an order that explicitly denies their ability to participate in export transactions.
+            </p>
+            <p class="term-definition">
+                DPL designations are the result of an adjudicated enforcement action and are published in the Federal Register. Denial periods vary from a few years to permanent denial. US persons are prohibited from participating in any way in an export transaction involving a denied person, including as a supplier, freight forwarder, or financial institution.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Facilitating an export that benefits a denied person — even indirectly — is itself an EAR violation. Any company in the supply chain can be implicated. The DPL is part of the <a href="#consolidated-screening-list" style="color: var(--accent);">Consolidated Screening List</a>.
+            </div>
+        </div>
+
+        <!-- 9. Unverified List -->
+        <div class="term-card" id="unverified-list">
+            <div class="term-header">
+                <h2 class="term-name">Unverified List (UVL)</h2>
+                <a href="#unverified-list" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                The Unverified List (UVL) contains names and addresses of foreign parties whose bona fides BIS was unable to verify in prior export transactions, typically because an end-use check could not be completed. Unlike the Entity List, UVL placement does not require a license — but it triggers specific due diligence obligations.
+            </p>
+            <p class="term-definition">
+                Exporters must obtain a "UVL statement" from a party before exporting items subject to EAR license exceptions. If the statement cannot be obtained, certain license exceptions are unavailable and a license application may be required. UVL placement is a precursor to potential Entity List designation.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Exporting to a UVL party without appropriate due diligence — even under a general license exception — can be treated as an EAR violation. The UVL is effectively a yellow flag that demands additional verification before proceeding.
+            </div>
+        </div>
+
+        <!-- 10. Military End User List -->
+        <div class="term-card" id="military-end-user-list">
+            <div class="term-header">
+                <h2 class="term-name">Military End User (MEU) List</h2>
+                <a href="#military-end-user-list" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                The Military End User (MEU) List identifies specific foreign persons — primarily in China, Russia, and Venezuela — that BIS has identified as military end users. Exports of items controlled under certain ECCNs to MEU parties for "military end use" require a license even if the items would otherwise qualify for a license exception.
+            </p>
+            <p class="term-definition">
+                The MEU List was created as part of the 2020 expansion of the "military end-user" rule, which also broadened the definition of military end use to include items that support or enable military activities, not just those directly incorporated into weapons systems.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> If you export technology, components, or software to Chinese or Russian entities, MEU list screening is essential. Items that export freely under EAR99 or low-level ECCNs may still require a license when the end user is on the MEU list.
+            </div>
+        </div>
+
+        <!-- 11. ECCN -->
+        <div class="term-card" id="eccn">
+            <div class="term-header">
+                <h2 class="term-name">ECCN — Export Control Classification Number</h2>
+                <a href="#eccn" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                An Export Control Classification Number (ECCN) is a five-character alphanumeric code (e.g., 3A001, 5E002) used in the Commerce Control List (CCL) to classify dual-use goods, software, and technology subject to EAR controls. The code identifies the commodity type, its primary use category, and its control reasons.
+            </p>
+            <p class="term-definition">
+                Items not specifically classified on the CCL are designated "EAR99" — the catchall category for low-risk commercial goods that generally do not require a license for most destinations. However, EAR99 items may still require a license when destined for sanctioned countries, embargoed destinations, or parties on restricted lists.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Knowing your product's ECCN tells you whether you need an export license, which countries you can ship to freely, and which license exceptions apply. Misclassifying a product as EAR99 when it should carry an ECCN is a common compliance failure that leads to enforcement actions.
+            </div>
+        </div>
+
+        <!-- 12. HTS Code -->
+        <div class="term-card" id="hts-code">
+            <div class="term-header">
+                <h2 class="term-name">HTS Code — Harmonized Tariff Schedule Code</h2>
+                <a href="#hts-code" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                An HTS (Harmonized Tariff Schedule) code is a 10-digit number used by US Customs and Border Protection (CBP) to classify imported goods for the assessment of import duties, collection of trade statistics, and enforcement of US trade laws. HTS codes are based on the international Harmonized System (HS), which is used by over 200 countries.
+            </p>
+            <p class="term-definition">
+                HTS codes are important on the import side. On the export side, the comparable system is Schedule B codes (used by the Census Bureau for export statistics) and ECCNs (used by BIS for export controls). Many companies must manage both HTS codes (for imports) and ECCNs (for exports) for the same product.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> The wrong HTS code can result in incorrect duty assessment, customs penalties, and delayed shipments. It can also trigger antidumping and countervailing duty reviews. For tariff-sensitive categories (steel, semiconductors, Chinese-origin goods), correct HTS classification is critical.
+            </div>
+        </div>
+
+        <!-- 13. Deemed Export -->
+        <div class="term-card" id="deemed-export">
+            <div class="term-header">
+                <h2 class="term-name">Deemed Export</h2>
+                <a href="#deemed-export" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                A deemed export occurs when controlled technology or source code is "released" — orally, visually, or through access — to a foreign national inside the United States. Under EAR, this release is treated as an export to the person's home country. Under ITAR, the same principle applies to USML-controlled technical data.
+            </p>
+            <p class="term-definition">
+                "Release" is broadly defined: it includes allowing a foreign national to inspect, use, or have access to technology — even in a lab, office, or university setting. Common deemed export scenarios include hiring foreign national employees, contractors, or interns who will work on controlled technology, or giving foreign partners access to source code repositories.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Companies in defense, aerospace, semiconductors, and advanced manufacturing routinely face deemed export issues when hiring. A company can violate ITAR without a single physical shipment — by giving a foreign employee access to controlled CAD files or schematics. Screening employees and evaluating their access to controlled technology is part of a complete compliance program.
+            </div>
+        </div>
+
+        <!-- 14. Voluntary Self-Disclosure -->
+        <div class="term-card" id="voluntary-self-disclosure">
+            <div class="term-header">
+                <h2 class="term-name">Voluntary Self-Disclosure (VSD)</h2>
+                <a href="#voluntary-self-disclosure" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                Voluntary Self-Disclosure (VSD) is the process by which a company or individual proactively reports an export control or sanctions violation to the relevant US government agency — BIS, OFAC, or DDTC — before being discovered through an audit, investigation, or third-party complaint.
+            </p>
+            <p class="term-definition">
+                BIS, OFAC, and DDTC all have formal VSD procedures. A VSD typically includes a narrative account of the violation, a list of affected transactions, the root cause, and corrective actions taken. Agencies generally treat VSDs as a significant mitigating factor — OFAC's penalty guidelines can reduce penalties by 50% or more for timely and complete VSDs.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Companies that discover they have violated export control laws face a difficult decision: disclose voluntarily and accept reduced penalties, or risk discovery and face maximum enforcement. The strong consensus among compliance professionals is to disclose — agencies reward transparency, and penalties for discovered violations can be many times higher than for disclosed ones.
+            </div>
+        </div>
+
+        <!-- 15. End-Use Certificate -->
+        <div class="term-card" id="end-use-certificate">
+            <div class="term-header">
+                <h2 class="term-name">End-Use Certificate</h2>
+                <a href="#end-use-certificate" class="term-anchor"># link</a>
+            </div>
+            <p class="term-definition">
+                An End-Use Certificate (EUC), also called an End-User Certificate or Import Certificate, is a document signed by the importer or end user of controlled goods or technology that specifies how the items will be used and confirms they will not be re-exported, re-transferred, or diverted to unauthorized parties or destinations.
+            </p>
+            <p class="term-definition">
+                End-Use Certificates are often required by exporters as a condition of sale for items subject to export controls, or by foreign government customs authorities as a requirement for importation of sensitive items. They are also a standard element of Blue Lantern end-use monitoring checks conducted by the State Department on ITAR-controlled exports.
+            </p>
+            <div class="term-why">
+                <strong>Why it matters for your business:</strong> Collecting and retaining End-Use Certificates is a core element of export compliance documentation. They create an auditable record that you performed due diligence on how your products will be used — and they shift some legal risk to the importer if they misuse the goods. Regulators consider their absence an indicator of inadequate compliance controls.
+            </div>
+        </div>
+
+    </main>
+
+    <!-- CTA -->
+    <div class="cta-section">
+        <div class="cta-box">
+            <h2>Screen your first name free</h2>
+            <p>Run a name against the full Consolidated Screening List — all 11 US government watch lists — in under 10 seconds. No signup required.</p>
+            <a href="/screen" class="cta-btn">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Screen a party now
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 ScreenShield · <a href="/blog">Blog</a> · <a href="/glossary">Glossary</a> · <a href="/screen">Screen a Party</a></p>
+    </footer>
+
+</body>
+</html>

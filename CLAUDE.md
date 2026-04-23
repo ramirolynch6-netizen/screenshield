@@ -1,0 +1,79 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+# Start the server (requires DATABASE_URL env var)
+DATABASE_URL="postgresql://..." npm run dev
+
+# Run database migrations (run after adding a new migration file)
+DATABASE_URL="postgresql://..." npm run migrate
+
+# Full build: migrate + seed blog post (used on deploy)
+DATABASE_URL="postgresql://..." npm run build
+```
+
+There is no test suite and no linter configured.
+
+## Environment Variables
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `DATABASE_URL` | Yes | PostgreSQL connection string (fails fast on startup if missing) |
+| `JWT_SECRET` | Yes | Secret for signing/verifying JWTs (falls back to hardcoded default — change in prod) |
+| `APP_URL` | No | Base URL for password reset links (defaults to `https://screenshield.dev`) |
+| `STRIPE_WEBHOOK_SECRET` | No | Enables Stripe signature verification on webhooks |
+| `STRIPE_SECRET_KEY` | No | Required alongside webhook secret for verified Stripe mode |
+| `INDEXNOW_KEY` | No | Bing/Yandex IndexNow ownership key |
+| `POLSIA_ANALYTICS_SLUG` | No | Injected into `index.html` as `__POLSIA_SLUG__` at serve time |
+| `PORT` | No | Server port (default 3000) |
+
+## Architecture
+
+### Overview
+
+ScreenShield is an export compliance / denied-party screening SaaS. Companies upload names and check them against the U.S. Consolidated Screening List (SDN, Entity List, Denied Persons, etc.). The backend is a single Express server (`server.js`) backed by PostgreSQL. All frontend is vanilla HTML in `public/`.
+
+### Data flow for screening
+
+1. On startup, `services/csl-data-loader.js` downloads the CSL CSV from `data.trade.gov` and bulk-imports it into the `csl_entries` table (refreshes if older than 12 hours).
+2. `POST /api/screen` calls `services/csl-api.js:searchCSL()`, which runs a PostgreSQL trigram similarity query (`pg_trgm` extension required) against `csl_entries`.
+3. Results are written to the `screenings` table for audit trail. Batch screening (`POST /api/batch-screen`) writes to `batch_screenings`.
+
+### Authentication & authorization
+
+- `middleware/auth.js` provides `requireAuth` (blocks unauthenticated) and `optionalAuth` (attaches `req.user` if token present, doesn't block).
+- JWTs are signed with `JWT_SECRET`, expire in 7 days, carry `{ id, email, name, companyName }`.
+- Subscription tiers are `free` / `pro` / `business` stored on `users.subscription_tier`. Free users are capped at 5 screenings/day. Batch screening requires `pro`+.
+- Tier is read fresh from DB on each screening request (not from JWT cache) to prevent stale tier exploitation.
+
+### Stripe integration
+
+- Payments use Stripe Payment Links (hardcoded URLs in `routes/stripe.js`).
+- `POST /api/stripe/webhook` handles `checkout.session.completed` — determines tier from `amount_total` (≥$149 → business, ≥$49 → pro) and updates the user row.
+- `POST /api/stripe/confirm-upgrade` is a fallback called from the success redirect; it only upgrades (never downgrades) and prevents session replay across users.
+
+### Blog (SSR)
+
+- Blog posts are stored in the `blog_posts` table with markdown `content`.
+- `GET /blog/:slug` reads the post, renders markdown to HTML via `marked`, and injects it into `public/blog-post.html` by replacing `__POST_TITLE__`, `__POST_CONTENT_HTML__`, etc. placeholders.
+
+### Database migrations
+
+- `migrate.js` runs on `npm run migrate`. It creates core tables idempotently, then runs files from `migrations/` in filename sort order, tracking applied migrations in `_migrations`.
+- To add a migration: create `migrations/{timestamp}_{name}.js` exporting `{ name, up: async (client) => { ... } }`.
+- Some tables are also created inline at startup (`blog_posts`, `newsletter_subscribers` in `server.js:ensureBlogTable()`).
+
+### Pool access pattern
+
+The PostgreSQL pool is stored on the Express app instance (`app.set('pool', pool)`) and accessed in routes via `req.app.get('pool')`. Never create a separate pool in routes.
+
+### Page-view analytics
+
+A fire-and-forget middleware in `server.js` inserts into `page_views` on every GET request for non-asset paths. It hashes the IP with SHA-256 before storing. Errors are swallowed silently.
+
+### Deployment
+
+Deployed on Render (`render.yaml`). Build command is `npm install` only — migrations must be run manually or via `npm run build` locally. SSL is disabled for `localhost` connections and enabled (with `rejectUnauthorized: false`) for all other hosts.

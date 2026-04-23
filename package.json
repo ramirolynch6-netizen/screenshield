@@ -1,0 +1,19 @@
+{
+  "name": "screenshield",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "npm run migrate && node scripts/seed-cadence-blog-post.js",
+    "migrate": "node migrate.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "marked": "^12.0.0",
+    "openai": "^4.77.0",
+    "pg": "^8.11.3"
+  }
+}

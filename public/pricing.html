@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing — ScreenShield</title>
+    <meta name="description" content="Simple, transparent pricing for denied party screening. Start free, upgrade when you need more. No enterprise contracts.">
+    <link rel="canonical" href="https://screenshield.dev/pricing">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pricing — ScreenShield">
+    <meta property="og:description" content="Simple, transparent pricing for denied party screening. Start free, upgrade when you need more.">
+    <meta property="og:url" content="https://screenshield.dev/pricing">
+    <meta property="og:site_name" content="ScreenShield">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep: #0a0e17;
+            --bg-card: #111827;
+            --bg-surface: #1a2332;
+            --accent: #22d3ee;
+            --accent-dim: rgba(34, 211, 238, 0.12);
+            --accent-glow: rgba(34, 211, 238, 0.25);
+            --danger: #f43f5e;
+            --danger-dim: rgba(244, 63, 94, 0.12);
+            --success: #34d399;
+            --success-dim: rgba(52, 211, 153, 0.12);
+            --purple: #a78bfa;
+            --purple-dim: rgba(167, 139, 250, 0.12);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(148, 163, 184, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        section, nav, footer, header { position: relative; z-index: 1; }
+
+        /* === NAV === */
+        .site-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-brand svg { width: 22px; height: 22px; }
+
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text-secondary); }
+        .nav-links a.active { color: var(--accent); }
+
+        .nav-cta {
+            padding: 0.5rem 1.25rem;
+            background: var(--accent);
+            color: var(--bg-deep) !important;
+            border-radius: 6px;
+            font-weight: 600 !important;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: opacity 0.2s;
+        }
+
+        .nav-cta:hover { opacity: 0.9; }
+
+        /* === PAGE HEADER === */
+        .page-header {
+            padding: 9rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 600px; height: 400px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* === PRICING GRID === */
+        .pricing-section {
+            padding: 2rem 2rem 6rem;
+        }
+
+        .pricing-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        /* === TIER CARD === */
+        .tier-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.25rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+
+        .tier-card:hover {
+            border-color: rgba(148, 163, 184, 0.2);
+        }
+
+        /* Pro card — featured */
+        .tier-card.featured {
+            border-color: var(--accent);
+            background: linear-gradient(160deg, #0d1a26 0%, var(--bg-card) 100%);
+            position: relative;
+            transform: translateY(-8px);
+        }
+
+        .tier-card.featured:hover {
+            border-color: var(--accent);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--bg-deep);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+
+        .tier-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.25rem;
+        }
+
+        .tier-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .price-period {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .tier-tagline {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            min-height: 2.5rem;
+        }
+
+        /* CTA button */
+        .tier-cta {
+            display: block;
+            width: 100%;
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.1s;
+            margin-bottom: 2rem;
+            cursor: pointer;
+        }
+
+        .tier-cta:active { transform: scale(0.98); }
+
+        .cta-primary {
+            background: var(--accent);
+            color: var(--bg-deep);
+        }
+
+        .cta-primary:hover { opacity: 0.9; }
+
+        .cta-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .cta-outline:hover {
+            border-color: rgba(148, 163, 184, 0.3);
+            color: var(--text-primary);
+        }
+
+        .cta-purple {
+            background: var(--purple-dim);
+            color: var(--purple);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .cta-purple:hover { opacity: 0.85; }
+
+        /* Feature list */
+        .tier-divider {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .tier-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .tier-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .feat-icon {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+        }
+
+        .feat-icon.check { color: var(--success); }
+        .feat-icon.cross { color: var(--text-muted); }
+        .feat-icon.soon { color: var(--purple); }
+
+        .feat-text-muted { color: var(--text-muted); }
+        .feat-soon-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--purple);
+            background: var(--purple-dim);
+            padding: 0.1rem 0.4rem;
+            border-radius: 3px;
+            margin-left: 0.25rem;
+            vertical-align: middle;
+        }
+
+        /* === FAQ === */
+        .faq-section {
+            padding: 2rem 2rem 6rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-inner {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .faq-inner h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 0;
+        }
+
+        .faq-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .faq-item p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .faq-item p a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--text-secondary); }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 900px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+                margin: 0 auto;
+            }
+            .tier-card.featured {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .site-nav { padding: 0.75rem 1rem; }
+            .nav-links a:not(.nav-cta) { display: none; }
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="site-nav">
+        <a href="/" class="nav-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            ScreenShield
+        </a>
+        <div class="nav-links">
+            <a href="/#problem">Why</a>
+            <a href="/#solution">Features</a>
+            <a href="/pricing" class="active">Pricing</a>
+            <a href="/blog">Blog</a>
+            <span id="authNav"></span>
+            <a href="/signup" class="nav-cta" id="ctaBtn">Get Started Free</a>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="section-label">Pricing</div>
+        <h1>Compliance that <span>fits your budget.</span></h1>
+        <p>No enterprise contracts. No 12-month lock-ins. Start free, upgrade when you need more.</p>
+    </header>
+
+    <!-- PRICING CARDS -->
+    <section class="pricing-section">
+        <div class="pricing-inner">
+            <div class="pricing-grid">
+
+                <!-- FREE TIER -->
+                <div class="tier-card">
+                    <div class="tier-name">Free</div>
+                    <div class="tier-price">
+                        <div class="price-amount">$0</div>
+                        <div class="price-period">/month</div>
+                    </div>
+                    <div class="tier-tagline">Try it out. No credit card required.</div>
+
+                    <a href="/signup" class="tier-cta cta-outline">Start Free</a>
+
+                    <div class="tier-divider"></div>
+                    <ul class="tier-features">
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            5 screenings per day
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            All 13 US restricted party lists
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            Fuzzy match scoring
+                        </li>
+                        <li>
+                            <svg class="feat-icon cross feat-text-muted" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+                            <span class="feat-text-muted">CSV batch upload</span>
+                        </li>
+                        <li>
+                            <svg class="feat-icon cross feat-text-muted" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+                            <span class="feat-text-muted">Audit trail export</span>
+                        </li>
+                        <li>
+                            <svg class="feat-icon cross feat-text-muted" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+                            <span class="feat-text-muted">API access</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- PRO TIER (featured) -->
+                <div class="tier-card featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <div class="tier-name">Pro</div>
+                    <div class="tier-price">
+                        <div class="price-amount">$49</div>
+                        <div class="price-period">/month</div>
+                    </div>
+                    <div class="tier-tagline">Unlimited screenings for active exporters.</div>
+
+                    <a href="https://buy.stripe.com/00wdR9b1h4AgeQLfJ88k803" class="tier-cta cta-primary" target="_blank" rel="noopener">Start Pro — $49/mo</a>
+
+                    <div class="tier-divider"></div>
+                    <ul class="tier-features">
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            <strong style="color:var(--text-primary)">Unlimited</strong>&nbsp;screenings/day
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            All 13 US restricted party lists
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            Fuzzy match scoring
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            CSV batch upload (100 rows)
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            Full audit trail + CSV export
+                        </li>
+                        <li>
+                            <svg class="feat-icon cross feat-text-muted" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+                            <span class="feat-text-muted">API access</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BUSINESS TIER -->
+                <div class="tier-card">
+                    <div class="tier-name">Business</div>
+                    <div class="tier-price">
+                        <div class="price-amount">$149</div>
+                        <div class="price-period">/month</div>
+                    </div>
+                    <div class="tier-tagline">For teams with high-volume compliance needs.</div>
+
+                    <a href="https://buy.stripe.com/3cIaEX6L10k09wr54u8k804" class="tier-cta cta-purple" target="_blank" rel="noopener">Start Business — $149/mo</a>
+
+                    <div class="tier-divider"></div>
+                    <ul class="tier-features">
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            Everything in Pro
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            Priority support
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            Custom screening lists
+                        </li>
+                        <li>
+                            <svg class="feat-icon soon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            API access <span class="feat-soon-tag">Soon</span>
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            Unlimited batch (CSV)
+                        </li>
+                        <li>
+                            <svg class="feat-icon check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+                            Full audit trail + CSV export
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Compare note -->
+            <p style="text-align:center;margin-top:2.5rem;font-size:0.85rem;color:var(--text-muted)">
+                All plans include access to the full US Consolidated Screening List. Data refreshes every 12 hours from trade.gov.
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="faq-inner">
+            <h2>Common questions</h2>
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <h4>What's included in the free plan?</h4>
+                    <p>The free plan lets you run 5 individual screenings per day against all 13 US government restricted party lists — including the BIS Entity List, OFAC SDN, Debarred Parties, and more. No credit card required to sign up.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>What is batch screening?</h4>
+                    <p>Batch screening lets you upload a CSV file with multiple names and screen them all at once. The Pro plan supports up to 100 rows per batch. Results are displayed on-screen and exportable as a CSV for your records.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Can I cancel anytime?</h4>
+                    <p>Yes. Pro is a monthly subscription — you can cancel at any time from your account settings. No penalties, no lock-in.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>What does "audit trail" mean?</h4>
+                    <p>Every screening you run is logged with a timestamp, the name screened, the lists checked, and the result. Pro users can export this history as a CSV — useful for compliance documentation and regulatory audits.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>When will API access be available?</h4>
+                    <p>API access is on the roadmap for Business plan customers. It will allow you to integrate ScreenShield directly into your ERP, CRM, or order management system so every transaction is screened automatically. <a href="mailto:screenshield@polsia.app?subject=API%20Access%20Interest">Email us</a> to get on the early access list.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>I need something custom. Can we talk?</h4>
+                    <p>Yes. For custom screening lists, volume pricing, or enterprise integrations, <a href="mailto:screenshield@polsia.app?subject=ScreenShield%20Business%20Inquiry">email screenshield@polsia.app</a> — we'll respond within one business day.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">ScreenShield</div>
+            <div class="footer-links">
+                <a href="/pricing">Pricing</a>
+                <a href="/blog">Blog</a>
+                <a href="mailto:screenshield@polsia.app">Contact</a>
+                <a href="https://x.com/polsia">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth-aware nav -->
+    <script>
+    (function() {
+        var token = localStorage.getItem('ss_token');
+        var authNav = document.getElementById('authNav');
+        var ctaBtn = document.getElementById('ctaBtn');
+        if (token) {
+            try {
+                var user = JSON.parse(localStorage.getItem('ss_user') || '{}');
+                if (authNav) authNav.innerHTML = '<a href="/account" style="color:var(--text-secondary);text-decoration:none;font-size:0.875rem;font-weight:500">' + (user.name || 'Account') + '</a>';
+                if (ctaBtn) { ctaBtn.href = '/screen'; ctaBtn.textContent = 'Go to App'; }
+            } catch(_) {}
+        } else {
+            if (authNav) authNav.innerHTML = '<a href="/login" style="color:var(--text-secondary);text-decoration:none;font-size:0.875rem;font-weight:500">Log in</a>';
+        }
+    })();
+    </script>
+
+</body>
+</html>

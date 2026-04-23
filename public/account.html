@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - ScreenShield</title>
+    <meta name="description" content="Manage your ScreenShield account.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://screenshield.dev/account">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep: #0a0e17;
+            --bg-card: #111827;
+            --bg-surface: #1a2332;
+            --accent: #22d3ee;
+            --accent-dim: rgba(34, 211, 238, 0.12);
+            --accent-glow: rgba(34, 211, 238, 0.25);
+            --danger: #f43f5e;
+            --danger-dim: rgba(244, 63, 94, 0.12);
+            --success: #34d399;
+            --success-dim: rgba(52, 211, 153, 0.12);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(148, 163, 184, 0.08);
+            --border-hover: rgba(148, 163, 184, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* === HEADER === */
+        .app-header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover { color: var(--text-secondary); }
+        .header-nav a.active { color: var(--accent); }
+
+        /* === MAIN === */
+        .main {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        /* === CARDS === */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-title {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .info-item {
+            background: var(--bg-surface);
+            border-radius: 8px;
+            padding: 0.875rem 1rem;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-value {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            word-break: break-all;
+        }
+
+        /* === STATS === */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: var(--bg-surface);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* === ACTIONS === */
+        .actions-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.7rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: opacity 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #0a0e17;
+        }
+
+        .btn-ghost {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .btn-danger {
+            background: var(--danger-dim);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            color: #fb7185;
+        }
+
+        .btn:hover { opacity: 0.85; }
+
+        /* === LOADING STATE === */
+        .skeleton {
+            display: inline-block;
+            height: 1em;
+            width: 8em;
+            background: var(--bg-surface);
+            border-radius: 4px;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* === MEMBER SINCE === */
+        .member-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--accent-dim);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 20px;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-top: 0.75rem;
+        }
+
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: 1fr; }
+            .app-header { padding: 0.75rem 1rem; }
+            .main { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <a href="/" class="logo">
+            <div class="logo-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            ScreenShield
+        </a>
+        <nav class="header-nav">
+            <a href="/screen">Screen</a>
+            <a href="/batch-screen">Batch Screen</a>
+            <a href="/history">Audit Log</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/account" class="active">Account</a>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+        <h1 class="page-title">My Account</h1>
+        <p class="page-subtitle">Your profile and screening activity.</p>
+
+        <!-- Profile Card -->
+        <div class="card">
+            <div class="card-title">Profile</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Full name</div>
+                    <div class="info-value" id="userName"><span class="skeleton"></span></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email address</div>
+                    <div class="info-value" id="userEmail"><span class="skeleton"></span></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Company</div>
+                    <div class="info-value" id="userCompany"><span class="skeleton"></span></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Member since</div>
+                    <div class="info-value" id="userSince"><span class="skeleton"></span></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Plan</div>
+                    <div class="info-value" id="userPlan"><span class="skeleton"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upgrade Toast (shown after successful checkout) -->
+        <div id="upgradeToast" style="display:none"></div>
+
+        <!-- Screening Stats Card -->
+        <div class="card">
+            <div class="card-title">Screening Activity</div>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-value" id="statTotal">-</div>
+                    <div class="stat-label">Total Screenings</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" style="color:var(--success)" id="statClear">-</div>
+                    <div class="stat-label">Cleared</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" style="color:var(--danger)" id="statFlagged">-</div>
+                    <div class="stat-label">Flagged</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions Card -->
+        <div class="card">
+            <div class="card-title">Quick Actions</div>
+            <div class="actions-row">
+                <a href="/screen" class="btn btn-accent">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    Screen a Party
+                </a>
+                <a href="/history" class="btn btn-ghost">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                    View Audit Log
+                </a>
+                <button class="btn btn-danger" onclick="logout()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    Log out
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ─── Auth Guard ───────────────────────────────────────────────────────────
+        const ss_token = localStorage.getItem('ss_token');
+        if (!ss_token) {
+            window.location.replace('/login?next=/account');
+        }
+
+        function logout() {
+            localStorage.removeItem('ss_token');
+            localStorage.removeItem('ss_user');
+            window.location.href = '/login';
+        }
+
+        // ─── Handle upgrade redirect from Stripe ──────────────────────────────────
+        (async function handleUpgradeRedirect() {
+            const params = new URLSearchParams(window.location.search);
+            const upgraded = params.get('upgraded'); // 'pro' or 'business'
+            const sessionId = params.get('session');
+
+            if (!upgraded || !sessionId) return;
+
+            // Clean URL immediately
+            window.history.replaceState({}, '', '/account');
+
+            try {
+                const res = await fetch('/api/stripe/confirm-upgrade', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + ss_token },
+                    body: JSON.stringify({ tier: upgraded, session_id: sessionId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    const tierLabels = { pro: 'Pro', business: 'Business' };
+                    const label = tierLabels[data.tier] || data.tier;
+                    const toast = document.getElementById('upgradeToast');
+                    toast.style.cssText = 'display:flex; align-items:center; gap:0.75rem; background:linear-gradient(135deg,rgba(34,211,238,0.12),rgba(52,211,153,0.12)); border:1px solid rgba(34,211,238,0.3); border-radius:10px; padding:1.1rem 1.5rem; margin-bottom:1.5rem; color:var(--text-primary); font-size:0.9rem;';
+                    toast.innerHTML = '<span style="font-size:1.5rem;">🎉</span><span>Welcome to <strong>' + label + '</strong>! Your plan is now active. Unlimited screenings are enabled.</span>';
+                }
+            } catch (e) {
+                console.warn('[Stripe] Confirm upgrade failed:', e);
+            }
+        })();
+
+        // ─── Load user data ───────────────────────────────────────────────────────
+        async function loadUser() {
+            try {
+                const res = await fetch('/api/auth/me', {
+                    headers: { 'Authorization': 'Bearer ' + ss_token }
+                });
+
+                if (res.status === 401) {
+                    logout();
+                    return;
+                }
+
+                const data = await res.json();
+                if (!data.success) return;
+
+                const u = data.user;
+                const tier = u.subscriptionTier || 'free';
+                const tierLabels = { free: 'Free', pro: 'Pro', business: 'Business' };
+                const tierColors = { free: 'var(--text-muted)', pro: 'var(--accent)', business: '#a78bfa' };
+
+                document.getElementById('userName').textContent = u.name || '—';
+                document.getElementById('userEmail').textContent = u.email;
+                document.getElementById('userCompany').textContent = u.companyName || '—';
+                document.getElementById('userSince').textContent = u.createdAt
+                    ? new Date(u.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+                    : '—';
+                document.getElementById('statTotal').textContent = u.screeningCount;
+
+                // Display plan + upgrade CTA for free users
+                const planEl = document.getElementById('userPlan');
+                if (tier === 'free') {
+                    planEl.innerHTML = '<span style="color:var(--text-muted)">Free</span> &nbsp;<a href="https://buy.stripe.com/00wdR9b1h4AgeQLfJ88k803" style="color:var(--accent); font-size:0.85em; text-decoration:underline;" target="_blank" rel="noopener">Upgrade to Pro →</a>';
+                } else {
+                    planEl.innerHTML = '<span style="color:' + (tierColors[tier] || 'var(--accent)') + '; font-weight:600">' + (tierLabels[tier] || tier) + '</span>';
+                }
+
+                // Update cached user in localStorage
+                localStorage.setItem('ss_user', JSON.stringify({ id: u.id, email: u.email, name: u.name, companyName: u.companyName }));
+
+            } catch (err) {
+                console.error('Failed to load user:', err);
+            }
+        }
+
+        // Load stats for clear/flagged breakdown
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/screenings/stats', {
+                    headers: { 'Authorization': 'Bearer ' + ss_token }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('statClear').textContent = data.stats.clearCount;
+                    document.getElementById('statFlagged').textContent = data.stats.flaggedCount;
+                }
+            } catch(e) {}
+        }
+
+        loadUser();
+        loadStats();
+    </script>
+</body>
+</html>

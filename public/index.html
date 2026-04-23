@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenShield - Denied Party Screening for Exporters</title>
+    <meta name="description" content="Screen any person or company against 13 US government denied party lists — BIS Entity List, OFAC SDN, Debarred Parties, and more. Free to try. No enterprise contract required.">
+    <meta name="keywords" content="denied party screening, export compliance, BIS entity list, OFAC sanctions, restricted party screening, export controls, trade compliance">
+    <link rel="canonical" href="https://screenshield.dev/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ScreenShield - Denied Party Screening for Exporters">
+    <meta property="og:description" content="Screen any person or company against 13 US government denied party lists. BIS Entity List, OFAC SDN, and more. Free to try.">
+    <meta property="og:url" content="https://screenshield.dev/">
+    <meta property="og:site_name" content="ScreenShield">
+    <meta property="og:image" content="https://screenshield.dev/og-default.png">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ScreenShield - Denied Party Screening for Exporters">
+    <meta name="twitter:description" content="Screen any person or company against 13 US government denied party lists. Free to try.">
+    <meta name="twitter:image" content="https://screenshield.dev/og-default.png">
+
+    <!-- JSON-LD structured data: WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "ScreenShield",
+      "description": "Denied party screening tool for exporters and trade compliance teams. Screen against 13 US government lists including BIS Entity List and OFAC SDN.",
+      "url": "https://screenshield.dev",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free tier — screen parties against the full Consolidated Screening List"
+      },
+      "screenshot": "https://screenshield.dev/og-default.png",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ScreenShield",
+        "url": "https://screenshield.dev"
+      }
+    }
+    </script>
+
+    <!-- JSON-LD structured data: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ScreenShield",
+      "url": "https://screenshield.dev",
+      "logo": "https://screenshield.dev/og-default.png",
+      "description": "ScreenShield provides denied party screening and export compliance tools for small and mid-size businesses. Screen against 13 US government watch lists including the OFAC SDN List and BIS Entity List.",
+      "sameAs": [],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://screenshield.dev"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep: #0a0e17;
+            --bg-card: #111827;
+            --bg-surface: #1a2332;
+            --accent: #22d3ee;
+            --accent-dim: rgba(34, 211, 238, 0.12);
+            --accent-glow: rgba(34, 211, 238, 0.25);
+            --danger: #f43f5e;
+            --danger-dim: rgba(244, 63, 94, 0.12);
+            --success: #34d399;
+            --success-dim: rgba(52, 211, 153, 0.12);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(148, 163, 184, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        section { position: relative; z-index: 1; }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -20%; right: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: var(--accent-dim);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            background: var(--accent);
+            color: var(--bg-deep);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.1s;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-cta:hover { opacity: 0.9; }
+        .hero-cta:active { transform: scale(0.98); }
+
+        .hero-cta svg { width: 18px; height: 18px; }
+
+        /* === PROBLEM === */
+        .problem {
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .problem-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .problem h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        .penalty-card {
+            background: var(--danger-dim);
+            border: 1px solid rgba(244, 63, 94, 0.15);
+            border-radius: 12px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .penalty-amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--danger);
+            white-space: nowrap;
+        }
+
+        .penalty-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 500px;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pain-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .pain-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .pain-item p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* === SOLUTION === */
+        .solution {
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .solution-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .solution h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            max-width: 650px;
+        }
+
+        .solution-sub {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3.5rem;
+            max-width: 600px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(34, 211, 238, 0.2);
+        }
+
+        .feature-icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .feature-icon.screen { background: var(--accent-dim); }
+        .feature-icon.classify { background: rgba(167, 139, 250, 0.12); }
+        .feature-icon.monitor { background: var(--success-dim); }
+        .feature-icon.api { background: rgba(251, 191, 36, 0.12); }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .feature-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        .tag-live { background: var(--success-dim); color: var(--success); }
+        .tag-soon { background: rgba(167, 139, 250, 0.12); color: #a78bfa; }
+
+        /* === COMPARISON === */
+        .comparison {
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .comparison-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .comparison h2 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 2.5rem;
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comp-table th, .comp-table td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comp-table th {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .comp-table td:first-child {
+            color: var(--text-secondary);
+        }
+
+        .comp-table td:nth-child(2) {
+            color: var(--text-muted);
+        }
+
+        .comp-table td:nth-child(3) {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* === CLOSING === */
+        .closing {
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .closing::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            filter: blur(120px);
+            pointer-events: none;
+        }
+
+        .closing-inner {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .closing h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .closing p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--text-secondary); }
+
+        /* Mobile */
+        /* === NAV === */
+        .site-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-brand svg { width: 22px; height: 22px; }
+
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text-secondary); }
+
+        .nav-cta {
+            padding: 0.5rem 1.25rem;
+            background: var(--accent);
+            color: var(--bg-deep) !important;
+            border-radius: 6px;
+            font-weight: 600 !important;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: opacity 0.2s;
+        }
+
+        .nav-cta:hover { opacity: 0.9; color: var(--bg-deep) !important; }
+
+        .hero { padding-top: 5rem; }
+
+        /* === TRUST BAR === */
+        .trust-bar {
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            background: rgba(34, 211, 238, 0.03);
+        }
+
+        .trust-bar-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .trust-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .trust-check {
+            font-size: 1.1rem;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .trust-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            max-width: 280px;
+            line-height: 1.4;
+        }
+
+        .trust-divider {
+            width: 1px;
+            height: 40px;
+            background: var(--border);
+        }
+
+        /* === HOW IT WORKS === */
+        .how-it-works {
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .how-it-works-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .how-it-works h2 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .how-it-works-sub {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0;
+            position: relative;
+        }
+
+        .step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            transition: border-color 0.2s;
+        }
+
+        .step:not(:last-child) {
+            margin-right: 1px;
+        }
+
+        .steps {
+            gap: 1.5rem;
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent-dim);
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+
+        .step h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .step-connector {
+            position: absolute;
+            right: -1.75rem;
+            top: 2.2rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+            z-index: 2;
+        }
+
+        /* === FAQ === */
+        .faq {
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq h2 {
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 2.5rem;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+        }
+
+        .faq-item:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-q {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .faq-a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* === CTA GROUP === */
+        .hero-cta-group {
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-cta-group .hero-cta {
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-cta-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        /* === PENALTY LINK === */
+        .penalty-link {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--danger);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(244, 63, 94, 0.3);
+            transition: border-color 0.2s;
+        }
+
+        .penalty-link:hover { border-color: var(--danger); }
+
+        .urgency-text {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .urgency-text a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .hero-stats { gap: 1.5rem; }
+            .penalty-card { flex-direction: column; text-align: center; }
+            .penalty-amount { font-size: 2.2rem; }
+            .comp-table { font-size: 0.8rem; }
+            .comp-table th, .comp-table td { padding: 0.75rem 0.6rem; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .site-nav { padding: 0.75rem 1rem; }
+            .nav-links a:not(.nav-cta) { display: none; }
+            .trust-divider { display: none; }
+            .trust-bar-inner { gap: 1.5rem; }
+            .step-connector { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="site-nav">
+        <a href="/" class="nav-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            ScreenShield
+        </a>
+        <div class="nav-links">
+            <a href="#problem">Why</a>
+            <a href="#solution">Features</a>
+            <a href="#comparison">Compare</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/blog">Blog</a>
+            <span id="authNav"></span>
+            <a href="/signup" class="nav-cta" id="ctaBtn">Screen Free — No Credit Card</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">Trade Compliance Platform</div>
+            <h1>Stop overpaying for <span>compliance.</span></h1>
+            <p class="hero-sub">
+                Denied party screening and export classification built for small and mid-size businesses. Enterprise-grade compliance without the enterprise price tag.
+            </p>
+            <div class="hero-cta-group">
+                <a href="/signup" class="hero-cta" id="heroCta1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    Screen Your First Name Free — No Credit Card
+                </a>
+                <p class="hero-cta-sub">Takes 10 seconds. No signup required for your first screen.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">140+</div>
+                    <div class="hero-stat-label">Restricted party lists</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">$374K</div>
+                    <div class="hero-stat-label">Per violation (BIS civil penalty)</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">&lt; $200/mo</div>
+                    <div class="hero-stat-label">ScreenShield pricing</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar">
+        <div class="trust-bar-inner">
+            <div class="trust-item">
+                <span class="trust-number">25,399+</span>
+                <span class="trust-label">Denied parties screened against BIS, OFAC, and UN sanctions lists</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+                <span class="trust-check">✓</span>
+                <span class="trust-label">Updated daily from official government sources</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="how-it-works-inner">
+            <div class="section-label">How It Works</div>
+            <h2>Screen any name in 10 seconds.</h2>
+            <p class="how-it-works-sub">No setup. No contract. No enterprise sales call.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h3>Enter a name</h3>
+                    <p>Type any person, company, or address you need to verify before doing business.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h3>Instant screening</h3>
+                    <p>We check against BIS Entity List, OFAC SDN, UN Consolidated, and 10+ other lists in real time. Match confidence score included.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h3>Download your audit trail</h3>
+                    <p>Every screening is logged with a timestamp. Export your full history as CSV — ready for BIS or OFAC audits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="problem" id="problem">
+        <div class="problem-inner">
+            <div class="section-label">The Problem</div>
+            <h2>One missed screening can cost more than your annual revenue.</h2>
+
+            <div class="penalty-card">
+                <div class="penalty-amount">$140M</div>
+                <div class="penalty-text">
+                    BIS fined Cadence Design Systems $140M for export control violations — the largest BIS enforcement action of 2025. The violation wasn't intentional. The screening just wasn't thorough enough.
+                    <br>
+                    <a href="/blog/cadence-bis-140m-penalty" class="penalty-link">Read the full case →</a>
+                </div>
+            </div>
+            <p class="urgency-text">Don't risk your next shipment. <a href="/signup">Screen free in 10 seconds.</a></p>
+
+            <div class="pain-grid">
+                <div class="pain-item">
+                    <h4>Enterprise tools start at $10K/year</h4>
+                    <p>Descartes, Thomson Reuters, and SAP GTS are built for Fortune 500 budgets. If you're a 20-person manufacturer, that math doesn't work.</p>
+                </div>
+                <div class="pain-item">
+                    <h4>The free CSL tool is not enough</h4>
+                    <p>The government's Consolidated Screening List search is manual, slow, and doesn't integrate into your workflow. One missed check is one too many.</p>
+                </div>
+                <div class="pain-item">
+                    <h4>Regulations change faster than spreadsheets</h4>
+                    <p>New sanctions, new Entity List additions, new ECCN rules. Keeping up manually means compliance is always one step behind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section class="solution" id="solution">
+        <div class="solution-inner">
+            <div class="section-label">The Solution</div>
+            <h2>Trade compliance that fits your business.</h2>
+            <p class="solution-sub">Screen parties, classify products, and stay audit-ready. No six-figure contracts. No 12-month onboarding.</p>
+
+            <div class="feature-list">
+                <div class="feature-card">
+                    <div class="feature-icon screen">&#128737;</div>
+                    <h3>Denied Party Screening</h3>
+                    <p>Screen names, companies, and addresses against all US restricted party lists. Real-time results with match confidence scoring and full audit trail.</p>
+                    <span class="feature-tag tag-live">Core Feature</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon classify">&#128209;</div>
+                    <h3>ECCN Classification</h3>
+                    <p>Determine Export Control Classification Numbers for your products. AI-assisted classification against the Commerce Control List with human-readable explanations.</p>
+                    <span class="feature-tag tag-soon">Coming Soon</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon monitor">&#128200;</div>
+                    <h3>HTS Code Lookup</h3>
+                    <p>Automated Harmonized Tariff Schedule classification for import/export. Get accurate duty rates and trade restriction flags before you ship.</p>
+                    <span class="feature-tag tag-soon">Coming Soon</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon api">&#128268;</div>
+                    <h3>API-First Design</h3>
+                    <p>Integrate screening into your ERP, CRM, or order management system. Every transaction screened automatically, no manual steps required.</p>
+                    <span class="feature-tag tag-live">Core Feature</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="comparison" id="comparison">
+        <div class="comparison-inner">
+            <div class="section-label">How We Compare</div>
+            <h2>Built different.</h2>
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Enterprise Tools</th>
+                        <th>ScreenShield</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Annual cost</td>
+                        <td>$10,000 - $100,000+</td>
+                        <td>Under $2,400</td>
+                    </tr>
+                    <tr>
+                        <td>Setup time</td>
+                        <td>Weeks to months</td>
+                        <td>Minutes</td>
+                    </tr>
+                    <tr>
+                        <td>API access</td>
+                        <td>Extra cost / unavailable</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <td>Screening + Classification</td>
+                        <td>Separate products</td>
+                        <td>One platform</td>
+                    </tr>
+                    <tr>
+                        <td>Built for</td>
+                        <td>Fortune 500</td>
+                        <td>Everyone else</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="faq-inner">
+            <div class="section-label">FAQ</div>
+            <h2>Common questions.</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-q">What lists do you screen against?</div>
+                    <div class="faq-a">ScreenShield checks against the full US Consolidated Screening List: BIS Entity List, OFAC SDN (Specially Designated Nationals), Denied Persons List, Unverified List, Military End User List, UN Consolidated Sanctions list, and more — 13 lists total, 25,399+ entries.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Is my data secure?</div>
+                    <div class="faq-a">Yes. All screenings are encrypted in transit and at rest. We do not share, sell, or log the names you screen beyond your own audit trail. Your data is yours.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">What's included in the free tier?</div>
+                    <div class="faq-a">5 screenings per day, unlimited audit trail access, and full CSV export of your history. No credit card required — ever. Upgrade to Pro ($49/mo) or Business ($149/mo) for unlimited screenings and batch CSV uploads.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">How current is your screening data?</div>
+                    <div class="faq-a">Our database syncs from official government sources (trade.gov) every 12 hours. When OFAC or BIS adds a new name, it's in our system within hours — not weeks.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing">
+        <div class="closing-inner">
+            <h2>Compliance is not optional. Overpaying for it is.</h2>
+            <p>Every business that ships across borders needs trade compliance. ScreenShield makes it accessible, affordable, and automatic, so you can focus on growing your business instead of worrying about penalties.</p>
+            <br>
+            <a href="/signup" class="hero-cta" style="display:inline-flex;margin-top:1rem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                Try ScreenShield Free
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">ScreenShield</div>
+            <div class="footer-links">
+                <a href="mailto:screenshield@polsia.app">Contact</a>
+                <a href="https://x.com/polsia">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Auth-aware nav -->
+    <script>
+    (function() {
+        var token = localStorage.getItem('ss_token');
+        var authNav = document.getElementById('authNav');
+        var ctaBtn = document.getElementById('ctaBtn');
+        if (token) {
+            try {
+                var user = JSON.parse(localStorage.getItem('ss_user') || '{}');
+                if (authNav) authNav.innerHTML = '<a href="/account" style="color:var(--text-secondary);text-decoration:none;font-size:0.875rem;font-weight:500">' + (user.name || 'Account') + '</a>';
+                if (ctaBtn) { ctaBtn.href = '/screen'; ctaBtn.textContent = 'Go to App'; }
+                var cta1 = document.getElementById('heroCta1');
+                if (cta1) { cta1.href = '/screen'; cta1.querySelector('svg').nextSibling.textContent = 'Open App'; }
+            } catch(_) {}
+        } else {
+            if (authNav) authNav.innerHTML = '<a href="/login" style="color:var(--text-secondary);text-decoration:none;font-size:0.875rem;font-weight:500">Log in</a>';
+        }
+    })();
+    </script>
+
+    <!-- Polsia Analytics -->
+    <script>
+    (function() {
+        var slug = 'screenshield';
+        if (!slug) return;
+        var vid = localStorage.getItem('polsia_vid');
+        if (!vid) {
+            vid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0;
+                return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+            });
+            localStorage.setItem('polsia_vid', vid);
+        }
+        new Image().src = 'https://polsia.com/api/beacon/pixel?s=' + encodeURIComponent(slug) + '&v=' + encodeURIComponent(vid);
+    })();
+    </script>
+</body>
+</html>
