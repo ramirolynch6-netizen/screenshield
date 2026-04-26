@@ -19,16 +19,16 @@ There is no test suite and no linter configured.
 
 ## Environment Variables
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `DATABASE_URL` | Yes | PostgreSQL connection string (fails fast on startup if missing) |
-| `JWT_SECRET` | Yes | Secret for signing/verifying JWTs (falls back to hardcoded default — change in prod) |
-| `APP_URL` | No | Base URL for password reset links (defaults to `https://screenshield.dev`) |
-| `STRIPE_WEBHOOK_SECRET` | No | Enables Stripe signature verification on webhooks |
-| `STRIPE_SECRET_KEY` | No | Required alongside webhook secret for verified Stripe mode |
-| `INDEXNOW_KEY` | No | Bing/Yandex IndexNow ownership key |
-| `POLSIA_ANALYTICS_SLUG` | No | Injected into `index.html` as `__POLSIA_SLUG__` at serve time |
-| `PORT` | No | Server port (default 3000) |
+| Variable                | Required | Purpose                                                                              |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------ |
+| `DATABASE_URL`          | Yes      | PostgreSQL connection string (fails fast on startup if missing)                      |
+| `JWT_SECRET`            | Yes      | Secret for signing/verifying JWTs (falls back to hardcoded default — change in prod) |
+| `APP_URL`               | No       | Base URL for password reset links (defaults to `https://screenshield.dev`)           |
+| `STRIPE_WEBHOOK_SECRET` | No       | Enables Stripe signature verification on webhooks                                    |
+| `STRIPE_SECRET_KEY`     | No       | Required alongside webhook secret for verified Stripe mode                           |
+| `INDEXNOW_KEY`          | No       | Bing/Yandex IndexNow ownership key                                                   |
+| `POLSIA_ANALYTICS_SLUG` | No       | Injected into `index.html` as `__POLSIA_SLUG__` at serve time                        |
+| `PORT`                  | No       | Server port (default 3000)                                                           |
 
 ## Architecture
 
@@ -65,6 +65,7 @@ ScreenShield is an export compliance / denied-party screening SaaS. Companies up
 All blog posts must follow this format for consistency:
 
 **Structure**
+
 - `# H1` — post title (matches the `title` column, appears once at the top of `content`)
 - `## H2` — major section headers
 - `### H3` — subsections within a section
@@ -72,6 +73,7 @@ All blog posts must follow this format for consistency:
 - Content flow: Context/hook → Problem → Solution → CTA
 
 **Formatting rules**
+
 - Use `**bold**` for key concepts, regulatory terms, penalties, and warnings
 - Use bullet lists for enumerable items (lists of 3+ items); avoid long prose lists
 - Use numbered lists only for sequential steps
@@ -80,23 +82,29 @@ All blog posts must follow this format for consistency:
 - Horizontal rules (`---`) to separate the main content from further reading / footer sections
 
 **Tone**
+
 - Authoritative and practical — written for compliance-aware business owners and operators, not lawyers
 - No fluff. Every paragraph should deliver specific, actionable information
 - Avoid marketing language in the body. The CTA at the end is the only sales moment
 
 **CTA pattern** (end of every post)
+
 ```
 [Screen your first name free — takes 10 seconds](https://screenshield.dev/signup)
 ```
+
 Or a variation pointing to `screenshield.dev/signup`. Keep it one line, no surrounding hype.
 
 **Cross-linking** — link to related posts by slug at the bottom under a `---` divider:
+
 ```markdown
 ---
-*Related: [Post Title](/blog/slug)*
+
+_Related: [Post Title](/blog/slug)_
 ```
 
 **Adding a new post**
+
 1. Write the content following this style guide
 2. Add it to `scripts/seed-blog-posts.js` using the same `{ title, slug, meta_description, published, content }` shape
 3. Run the seed script against the target database — it is idempotent and will skip existing slugs
@@ -117,4 +125,4 @@ A fire-and-forget middleware in `server.js` inserts into `page_views` on every G
 
 ### Deployment
 
-Deployed on Render (`render.yaml`). Build command is `npm install` only — migrations must be run manually or via `npm run build` locally. SSL is disabled for `localhost` connections and enabled (with `rejectUnauthorized: false`) for all other hosts.
+Deployed on an Amazon Lightsail container service. Build command is `npm install` only — migrations must be run manually or via `npm run build` locally. SSL is disabled for `localhost` connections and enabled (with `rejectUnauthorized: false`) for all other hosts.
