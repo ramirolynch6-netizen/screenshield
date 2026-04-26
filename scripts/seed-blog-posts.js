@@ -1,0 +1,584 @@
+#!/usr/bin/env node
+/**
+ * Seed blog posts.
+ * Run with: node scripts/seed-blog-posts.js
+ *
+ * Idempotent — skips insert if slug already exists.
+ */
+
+'use strict';
+
+const { Pool } = require('pg');
+
+if (!process.env.DATABASE_URL) {
+  console.error('ERROR: DATABASE_URL environment variable is required');
+  process.exit(1);
+}
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false },
+});
+
+const POSTS = [
+  {
+    title: 'How Cadence Paid $140M for Denied Party Screening Failures — And What SMBs Can Learn',
+    slug: 'cadence-140m-bis-penalty-denied-party-screening',
+    meta_description: 'Cadence Design Systems paid over $140M in combined BIS and DOJ penalties for denied party screening failures. Here\'s what happened and what small businesses can learn.',
+    published: true,
+    content: `# How Cadence Paid $140M for Denied Party Screening Failures — And What SMBs Can Learn
+
+In 2025, the Bureau of Industry and Security (BIS) and the Department of Justice (DOJ) levied a combined $140+ million penalty against Cadence Design Systems — one of the largest export control enforcement actions in U.S. history. The root cause wasn't a rogue employee or a deliberate sanctions-busting scheme. It was a systematic failure of denied party screening.
+
+If you think this only happens to Fortune 500 companies, keep reading.
+
+## What Happened: The Cadence Case
+
+Cadence Design Systems is a leading U.S. developer of Electronic Design Automation (EDA) software — the tools chipmakers use to design semiconductors. Between September 2015 and early 2021, Cadence committed 56 violations of the Export Administration Regulations (EAR).
+
+Here's what went wrong:
+
+**They exported to a front company for a blacklisted Chinese military university.** The National University of Defense Technology (NUDT) had been on BIS's Entity List — the export blacklist — since 2015. Rather than deal with Cadence directly, NUDT operated through an alias: Central South CAD Center (CSCC). Cadence shipped $45.3 million worth of EDA hardware, software, and semiconductor design technology to CSCC, knowing — or having clear reason to know — that NUDT was the real end-user.
+
+**They kept shipping after internal warnings.** Internal Cadence communications showed that some employees knew CSCC was a front for NUDT. They exported anyway. Cadence also continued transfers to Phytium Technology, another Entity List company, until early 2021 — stopping only after an internal compliance review flagged the problem.
+
+**The penalty:** BIS imposed a $95 million civil penalty. The DOJ followed with a criminal settlement totaling nearly $118 million, including $45 million in forfeitures. Total combined exposure: over $140 million. Mandatory compliance audits and enhanced oversight were also imposed.
+
+> "Cadence China employees installed EDA hardware on NUDT's campus … NUDT personnel downloaded EDA software and IP technology from Cadence's download portals while Cadence and Cadence China, through its employees, had knowledge that NUDT had been added to the Entity List." — U.S. Department of Justice
+
+## Why This Matters Beyond Big Tech
+
+It's tempting to dismiss this as a large-company problem. Cadence had $550 million in China revenue in fiscal 2024. The violations involved sophisticated controlled technology — specialized semiconductor design software, ECCNs for semiconductors, EAR99 items.
+
+But the underlying compliance failure is entirely ordinary: screening didn't catch a restricted party, and the business kept shipping.
+
+That failure happens at companies of every size.
+
+The U.S. Consolidated Screening List (CSL) contains over 25,000 entries across seven government-maintained lists:
+
+- Specially Designated Nationals (SDN) — OFAC's list of sanctioned individuals and entities
+- Entity List — BIS's blacklist of foreign parties requiring export licenses
+- Denied Persons List (DPL) — companies and individuals denied U.S. export privileges
+- Unverified List (UVL) — parties BIS couldn't verify in end-use checks
+- Military End-User (MEU) List — parties subject to enhanced controls for military end-use
+- Debarred Parties — State Department's ITAR debarment list
+- Non-SDN Menus — Treasury's targeted sanctions lists
+
+Any business that exports goods, shares technology, provides services, or processes international transactions is operating in this environment — whether they know it or not.
+
+## What the Regulations Actually Require
+
+U.S. export control law doesn't require intent to violate — it requires reasonable care.
+
+Under the EAR, businesses have an affirmative duty to check whether parties in a transaction appear on a restricted list. Ignorance is not a defense. The standard is whether you "knew or had reason to know" — which means red flags you saw and ignored count just as much as confirmed knowledge.
+
+As of January 2025, the maximum administrative penalty is $374,474 per violation or twice the transaction value, whichever is greater. Criminal violations carry up to $1 million per violation and 20 years in prison.
+
+Key obligations for U.S. businesses include:
+
+**Screen before every transaction** — not just at onboarding. Lists change. NUDT was added to the Entity List in 2015; Cadence's violations started immediately after.
+
+**Screen all parties** — not just your direct customer. End-users, intermediaries, freight forwarders, and beneficial owners all need to be checked.
+
+**Maintain an audit trail** — BIS and OFAC expect documented evidence that screening occurred, who ran it, what was found, and what action was taken.
+
+**Act on red flags** — a customer operating through an alias, unusually vague end-use representations, or a delivery address that doesn't match the stated business are all red flags that must be investigated.
+
+BIS updated its Administrative Enforcement Guidelines in 2024 to explicitly link penalties to transaction value and the circumstances of each violation. Cooperation and compliance program quality directly affect outcomes — Cadence's cooperation reduced its penalty, but it didn't eliminate $140M in liability.
+
+## The SMB Risk Is Real
+
+Small and mid-size businesses face the same legal framework as Cadence — with far fewer resources to absorb the consequences.
+
+Consider common SMB scenarios:
+
+- A manufacturer sells industrial equipment to a distributor in the UAE. The distributor's beneficial owner is on the SDN list.
+- A software company offers trial downloads to international users. A user from a sanctioned country downloads without triggering any alert.
+- A professional services firm engages a subcontractor overseas. The subcontractor is on the Unverified List.
+- An e-commerce business ships products internationally without knowing that one product's ECCN requires a license for specific destinations.
+
+None of these businesses set out to violate export controls. All of them could face BIS or OFAC enforcement if they haven't built denied party screening into their workflows.
+
+The Cadence case is useful precisely because the failure mechanism was so simple: the entity was on a list, and the company shipped anyway. Automated screening against the current CSL would have flagged NUDT — or CSCC — before the first shipment.
+
+## What Good Denied Party Screening Looks Like
+
+Effective denied party screening isn't complicated. It requires three things:
+
+**1. Comprehensive list coverage.** Screen against all relevant government lists — not just OFAC's SDN list, which many businesses know, but also BIS's Entity List, Denied Persons List, Unverified List, and the other CSL components. The Cadence violations centered on the Entity List — a list many SMBs don't screen against at all.
+
+**2. Fuzzy matching.** Restricted parties use aliases, alternate spellings, and transliterations. "Central South CAD Center" and "NUDT" don't match on a literal string search. Effective screening uses fuzzy name matching to surface close matches for human review — exactly the kind of check that would have caught the CSCC alias.
+
+**3. An audit trail.** Every screen — clean or flagged — should be logged with a timestamp, the party screened, the lists checked, and the result. This documentation is your first line of defense in an enforcement inquiry.
+
+BIS's new guidance for financial institutions, published in October 2024, calls out real-time screening as a best practice. The same logic applies to exporters: screening at transaction time, not just at onboarding, is what catches the NUDT problem before it becomes a $140M problem.
+
+## The Bottom Line
+
+Cadence's $140M penalty is a landmark BIS enforcement action — but the compliance failure at its core is not exotic. They exported to parties on a U.S. government blacklist without adequate controls to stop it.
+
+Every business that operates internationally faces some version of this risk. The lists are long. They update frequently. And the penalties for getting it wrong are severe, regardless of whether you're a $3 billion EDA company or a $3 million manufacturer.
+
+Denied party screening doesn't require a compliance department or an enterprise software budget. It requires checking your counterparties against the right lists — every time — and keeping a record that you did.
+
+ScreenShield provides denied party screening against the full U.S. Consolidated Screening List — including BIS's Entity List, Denied Persons List, and OFAC's SDN list. Screen a name in seconds and download your audit trail. [Try it free at screenshield.dev](https://screenshield.dev/signup).`,
+  },
+  {
+    title: 'How to Screen Your Vendor List for Export Compliance: A Step-by-Step Guide',
+    slug: 'how-to-screen-vendor-list-export-compliance',
+    meta_description: 'A practical step-by-step guide to building a vendor screening checklist for U.S. export compliance — covering EAR, OFAC, and the full Consolidated Screening List.',
+    published: true,
+    content: `# How to Screen Your Vendor List for Export Compliance: A Step-by-Step Guide
+
+If you export goods, software, or technology from the United States, screening your vendors against government restricted party lists isn't optional. It's the law.
+
+The Export Administration Regulations (EAR) and the Office of Foreign Assets Control (OFAC) sanctions programs require every exporter — regardless of size — to verify that their business partners don't appear on federal denied party lists before completing a transaction. Fail to do this, and you're looking at civil penalties up to $330,000 per violation, criminal prosecution, and the potential loss of your export privileges entirely.
+
+We've covered what happens when screening fails — a $140 million penalty that started with missed entity list matches. This post focuses on the practical side: how to actually build a vendor screening checklist that keeps your business compliant.
+
+## Why Every Exporter Must Screen Vendors
+
+The U.S. government maintains multiple restricted party lists across several agencies:
+
+- **Bureau of Industry and Security (BIS):** Entity List, Denied Persons List, Unverified List, Military End-User List
+- **Office of Foreign Assets Control (OFAC):** Specially Designated Nationals (SDN) List, Sectoral Sanctions Identifications List
+- **Department of State:** Debarred Parties List, Nonproliferation Sanctions
+- **Department of Commerce:** Consolidated Screening List (aggregates 12+ lists)
+
+These lists are updated frequently — sometimes weekly — and contain over 25,000 entries combined. Exporting to, or transacting with, any party on these lists without a specific license is a violation of federal law.
+
+The legal obligation falls on you, the exporter. "I didn't know" is not a defense. The standard is "knew or should have known," which means if a reasonable screening process would have caught the match, you're liable.
+
+## How Most SMBs Screen Vendors Today
+
+Let's be honest about the current state of denied party screening at most small and mid-size exporters.
+
+The typical process looks something like this:
+
+1. An employee opens the Consolidated Screening List search tool on trade.gov
+2. They type in the vendor's name
+3. They check the results — if nothing comes back, the vendor is "cleared"
+4. They might note this in a spreadsheet or email thread
+5. They move on and never re-screen that vendor again
+
+This approach has several critical gaps. The government search tool only does exact or near-exact name matching. If your vendor's name is transliterated differently, uses an abbreviation, or has a common alternate spelling, the tool may not flag it. There's no audit trail beyond whatever the employee remembers to document. And once a vendor is "cleared," most companies never check again — even though the lists are updated constantly.
+
+## What a Proper Vendor Screening Process Looks Like
+
+A compliant denied party screening process needs to cover five key steps. Here's a vendor screening checklist you can implement today:
+
+### Step 1: Screen Before Every Transaction
+
+Every new vendor, customer, freight forwarder, end-user, and intermediary must be screened before you engage with them. This includes:
+
+- New vendor onboarding
+- New purchase orders or contracts
+- Shipping and logistics partners
+- Any party named in the transaction chain
+
+Don't limit screening to the direct buyer. EAR and OFAC violations apply to any party in the transaction, including banks, freight forwarders, and ultimate end-users.
+
+### Step 2: Screen Against All Relevant Lists
+
+Don't rely on a single list. A proper screening covers the full Consolidated Screening List, which includes 12+ federal restricted party lists. At minimum, you should be checking:
+
+- OFAC SDN List (sanctions)
+- BIS Entity List (export restrictions)
+- BIS Denied Persons List (export privilege denials)
+- BIS Unverified List (end-use verification concerns)
+- State Department Debarred Parties
+- BIS Military End-User List
+
+Each list serves a different purpose and carries different legal implications. Missing even one can result in a violation.
+
+### Step 3: Use Fuzzy Name Matching
+
+Exact name matching is not sufficient. Names can appear in different formats across different lists and documents:
+
+- "Mohammad" vs. "Mohammed" vs. "Muhammad"
+- "Ltd." vs. "Limited" vs. no suffix
+- Chinese company names with multiple romanization variants
+- Abbreviations, acronyms, and trading names
+
+Your screening process needs to account for these variations. The government's own guidance recommends using fuzzy matching algorithms that can catch partial and phonetic matches — not just exact string comparisons.
+
+### Step 4: Document Everything
+
+Every screening must produce a record that includes:
+
+- Who was screened (full name, aliases, country)
+- When the screening was performed (date and time)
+- What lists were checked
+- What the result was (clear, flagged, or matched)
+- Who performed the screening
+- What action was taken if there was a potential match
+
+This audit trail is your proof of compliance. If BIS or OFAC investigates your export activity, the first thing they'll ask for is your screening records. Retain these records for at least five years — that's the standard EAR record-keeping requirement under 15 CFR § 762.
+
+### Step 5: Re-Screen Regularly
+
+Vendor screening is not a one-time event. The restricted party lists change frequently, and a vendor that was clear six months ago might be listed today.
+
+Best practices for rescreening:
+
+- Re-screen before every new transaction with an existing vendor
+- Run periodic batch screens of your entire vendor database (monthly at minimum)
+- Monitor list updates and cross-reference against your active vendors
+- Re-screen whenever you receive a "red flag"
+
+## Common Mistakes That Lead to Violations
+
+- **Relying on exact name matches only.** Partial matches, transliteration variants, and aliases account for a significant portion of missed hits.
+- **Not screening all transaction parties.** Many companies screen the buyer but ignore freight forwarders, banks, and end-users.
+- **Screening once and never again.** Lists are updated frequently. A vendor cleared in January might be added to the Entity List in March.
+- **No audit trail.** Even if you screened correctly, you can't prove it without records.
+- **Ignoring "close match" results.** Every potential match should be reviewed and documented — even if ultimately cleared.
+
+## Automate the Process
+
+The manual approach — government website, spreadsheets, email threads — creates gaps that lead to violations. This is exactly why we built ScreenShield.
+
+ScreenShield screens vendor names against the full U.S. Consolidated Screening List — all 25,400+ entries — with fuzzy matching that catches name variations manual searches miss. Every screening is logged automatically with a full audit trail: timestamp, entity screened, lists checked, and results.
+
+[Screen your first vendor free at screenshield.dev](https://screenshield.dev/signup)`,
+  },
+  {
+    title: 'ITAR Compliance for Small Manufacturers — What You Need to Know',
+    slug: 'itar-compliance-small-manufacturers',
+    meta_description: 'ITAR applies to small manufacturers even if you never export directly. Here\'s what ITAR requires, the three compliance steps most shops miss, and how to stay compliant.',
+    published: true,
+    content: `# ITAR Compliance for Small Manufacturers — What You Need to Know
+
+If your shop makes parts that could end up in a missile, a fighter jet, or a satellite — even as a Tier 3 subcontractor — you are subject to the International Traffic in Arms Regulations. Most small manufacturers assume ITAR is someone else's problem. That assumption has cost companies hundreds of thousands of dollars in fines.
+
+This guide covers what ITAR actually requires of small and mid-size manufacturers, the three compliance steps most shops miss, and how to stay compliant without spending a fortune on enterprise software.
+
+## What Is ITAR and Who Does It Apply To?
+
+ITAR is a set of U.S. federal regulations administered by the State Department's Directorate of Defense Trade Controls (DDTC). It controls the export, re-export, and transfer of defense articles, defense services, and related technical data listed on the United States Munitions List (USML).
+
+Here's the critical point most small manufacturers miss: **ITAR applies to you even if you never export anything yourself.**
+
+If you manufacture a component that gets integrated into an ITAR-controlled end item — a guidance system, an armored vehicle, a military aircraft — your part and your technical data fall under ITAR. That applies whether you're a 10-person machine shop in Ohio or a 50-person electronics manufacturer in Texas.
+
+The USML covers 21 categories, including firearms and ammunition, military aircraft, military vehicles, spacecraft and launch vehicles, explosives, naval vessels, and more. If your product touches any of these categories, you need to know the rules.
+
+## The 3 ITAR Compliance Requirements Small Manufacturers Miss
+
+### 1. DDTC Registration
+
+Any U.S. company that manufactures, exports, or brokers defense articles must register with the DDTC. Registration is required even if you have not exported anything yet. The annual fee is $2,750.
+
+Many small shops skip this step because they believe ITAR only applies to companies that physically ship product overseas. Wrong. Sharing technical data — a CAD file, a spec sheet, a process document — with a foreign national employee or contractor also counts as an export under ITAR, even if that person is sitting in your facility in the United States. This is called a **"deemed export."**
+
+### 2. Export Licenses and Exemptions
+
+Before you transfer any ITAR-controlled item or technical data to a foreign person or entity, you generally need an export license from the DDTC — or a valid exemption.
+
+Common exemptions include the Canadian exemption (for certain transfers to Canadian government end users) and exemptions for items returned for repair. But exemptions have specific conditions that must be met. Using the wrong exemption, or failing to document that you qualified for one, is itself a violation.
+
+Small manufacturers often assume that because their customer handles the export paperwork, they have no responsibility. Under ITAR, you are jointly responsible. If your customer misclassifies an item or uses an improper exemption, you can be held liable too.
+
+### 3. Denied Party Screening for ITAR
+
+Before you sell to, work with, or share controlled technical data with any person or organization, you are required to screen them against the U.S. government's denied and restricted party lists.
+
+For ITAR compliance, that means checking the State Department's Debarred Parties List — plus cross-referencing with the Commerce Department's Entity List, Treasury's SDN list, and other restricted party databases.
+
+Denied party screening is not a one-time check. It should happen:
+
+- Before onboarding a new customer or vendor
+- Before accepting a new purchase order
+- Before transferring any technical data
+- Periodically against your existing customer and vendor base
+
+## A Real Enforcement Example
+
+Small companies are not immune from ITAR enforcement. The DDTC has assessed civil penalties against businesses of all sizes.
+
+One instructive case: a U.S. manufacturer exported defense articles without the required licenses on multiple occasions over several years. The company was not a large defense prime — it was a mid-size supplier that grew into ITAR-controlled work without building proper compliance infrastructure. The settlement included a multi-million dollar fine, a consent agreement requiring third-party audits, and a mandatory compliance officer hire.
+
+The lesson: enforcement does not scale down proportionally for small businesses. A violation by a 20-person shop can still result in a penalty that threatens the entire company.
+
+## How to Build a Lean ITAR Compliance Program
+
+You do not need a 10-person compliance department. You need a system that covers the basics consistently.
+
+**Step 1: Classify your products and technical data.** Determine which of your products and data fall under the USML. If you're unsure, request a commodity jurisdiction determination from the DDTC.
+
+**Step 2: Register with the DDTC.** If you manufacture or export defense articles, register. Do not wait until you have a contract that requires it.
+
+**Step 3: Build an export license process.** For every transaction involving ITAR-controlled items or data, document whether you have a license or a valid exemption. Keep records for at least five years.
+
+**Step 4: Implement denied party screening.** A screening tool checks a name against all relevant U.S. government lists in under a second. There is no excuse for skipping it in 2026.
+
+**Step 5: Train your team.** ITAR violations often happen because an employee did not know the rules. Training documentation is also evidence of good-faith compliance, which matters in enforcement proceedings.
+
+**Step 6: Maintain records.** The DDTC requires records of all export licenses, exemptions, and related transactions for five years.
+
+## The Fastest Win
+
+Of the six steps above, denied party screening for ITAR is the one small manufacturers can implement immediately — no enterprise contract, no IT project.
+
+ScreenShield screens names against the U.S. Consolidated Screening List — which includes the State Department's Debarred Parties List, the Commerce Entity List, Treasury's SDN list, and more — in under a second. Every search is logged with a timestamp, giving you an audit-ready record automatically.
+
+[Screen your first name free — takes 10 seconds](https://screenshield.dev/signup)
+
+---
+
+*ITAR is one of two major U.S. export control regimes. For a side-by-side breakdown of EAR vs ITAR — including which regime applies to your products — see: [EAR vs ITAR — Which Export Regulations Apply to Your Business?](/blog/ear-vs-itar)*`,
+  },
+  {
+    title: 'EAR vs ITAR — Which Export Regulations Apply to Your Business?',
+    slug: 'ear-vs-itar',
+    meta_description: 'EAR or ITAR? This guide explains the difference, how to classify your products, and what both regimes require — including denied party screening obligations.',
+    published: true,
+    content: `# EAR vs ITAR — Which Export Regulations Apply to Your Business?
+
+## The Fast Answer
+
+**EAR (Export Administration Regulations)** governs commercial and dual-use items. Managed by the Bureau of Industry and Security (BIS), part of the Commerce Department. Think electronics, software, machinery, chemicals with potential military applications.
+
+**ITAR (International Traffic in Arms Regulations)** governs defense and military articles. Managed by the Directorate of Defense Trade Controls (DDTC), part of the State Department. Think weapons, military vehicles, satellite components, and anything specifically designed for a defense platform.
+
+The two regimes are mutually exclusive — your product falls under one or the other. If your product or technology appears on the U.S. Munitions List (USML), it is ITAR. Everything else is subject to EAR.
+
+Getting this wrong is how companies end up paying eight-figure penalties. Let's make sure you know which applies.
+
+## How to Determine Which Regime Applies
+
+### Step 1: Check if ITAR applies first
+
+ITAR has no "de minimis" threshold. If an article, component, or piece of technical data was designed for a defense application, ITAR applies regardless of its commercial value or end user.
+
+Ask yourself:
+
+- Does the item appear in the USML Categories I–XXI?
+- Was it developed under a U.S. defense contract, DoD grant, or DARPA program?
+- Is it specifically designed for a military platform — submarine, fighter jet, radar system?
+
+If yes to any of these, treat it as ITAR-controlled until you receive a formal commodity jurisdiction (CJ) determination from DDTC.
+
+One critical nuance: sharing ITAR-controlled technical data with a foreign national — even on U.S. soil — constitutes a **deemed export** that requires State Department authorization.
+
+### Step 2: Classify under EAR if ITAR does not apply
+
+If ITAR does not apply, your item is subject to EAR. The next question is: what ECCN (Export Control Classification Number) does your product carry?
+
+ECCNs are five-character alphanumeric codes organized by category. You find your ECCN by matching your item's technical specifications against the Commerce Control List (CCL) at 15 C.F.R. Part 774.
+
+If your item is not listed on the CCL, it defaults to **EAR99** — the lowest-sensitivity category. EAR99 items generally don't require an export license, but they're still subject to denied party screening. "EAR99" does not mean "unregulated."
+
+## EAR vs ITAR at a Glance
+
+| | EAR | ITAR |
+|---|---|---|
+| **Governing body** | BIS (Commerce Dept.) | DDTC (State Dept.) |
+| **Item types** | Commercial, dual-use goods | Defense articles and services |
+| **Classification system** | ECCN | USML Categories (I–XXI) |
+| **Registration required** | No | Yes — mandatory for all manufacturers |
+| **Civil penalties** | Up to $364,992/violation | Up to $1.3M/violation |
+| **Criminal penalties** | Up to 20 years + $1M/violation | Up to 20 years + $1M/violation |
+
+One difference worth highlighting: ITAR requires exporters to register with DDTC before making any exports. Failure to register is itself a violation, separate from whether any exports occurred. EAR has no blanket registration requirement.
+
+## What Happens When You Get It Wrong
+
+### EAR enforcement: Cadence Design Systems — $140M
+
+In 2023, BIS finalized a $140 million settlement with Cadence Design Systems after the company exported integrated circuits and software to Huawei entities without the required licenses. The violations continued for years despite Cadence having an internal compliance team.
+
+The lesson: a compliance program that doesn't keep pace with regulatory changes is worse than nothing — it creates false confidence.
+
+### ITAR enforcement: L3 Technologies — $1.8M
+
+In 2020, DDTC assessed L3 Technologies $1.8 million in civil penalties for exporting defense-related technical data to foreign nationals without required authorizations and failing to maintain proper records. The violations included items the company had misclassified as EAR-controlled when they were, in fact, ITAR-controlled.
+
+The lesson: misclassifying an ITAR item as EAR is not a technicality — it is a federal violation.
+
+## The Requirement Both Regimes Share: Denied Party Screening
+
+Here is where EAR and ITAR converge: **both require you to screen every customer, vendor, and partner against denied party lists before every transaction.**
+
+Under EAR, the key lists are:
+
+- BIS Entity List
+- BIS Denied Persons List (DPL)
+- Unverified List (UVL)
+- Military End User (MEU) List
+- OFAC SDN List
+
+Under ITAR, the primary list is:
+
+- DDTC Debarred Parties (22 C.F.R. Part 127)
+- Plus OFAC, which cuts across both regimes
+
+The practical problem: these lists update constantly. A vendor you screened at onboarding may be added to a restricted list before your next shipment. Checking once is not compliance — it is a false sense of security.
+
+## The Right Approach
+
+Whether your products fall under EAR or ITAR:
+
+1. **Classify your products** — ECCN or USML category, documented in writing
+2. **Screen every counterparty** — customers, vendors, freight forwarders, end users
+3. **Re-screen on every transaction** — not just at onboarding
+4. **Document everything** — screening results with timestamps are your audit trail
+
+ScreenShield screens against the full U.S. Consolidated Screening List — covering BIS Entity List, Denied Persons List, Unverified List, MEU List, OFAC SDN, and more — in under a second.
+
+[Screen your first name free — takes 10 seconds](https://screenshield.dev/signup)
+
+---
+
+**Further Reading**
+- [How Cadence Paid $140M for Denied Party Screening Failures](/blog/cadence-140m-bis-penalty-denied-party-screening)
+- [ITAR Compliance for Small Manufacturers — What You Need to Know](/blog/itar-compliance-small-manufacturers)
+- [How to Screen Your Vendor List for Export Compliance](/blog/how-to-screen-vendor-list-export-compliance)
+- [How to Screen Against the US Consolidated Screening List (CSL)](/blog/how-to-screen-consolidated-screening-list)`,
+  },
+  {
+    title: 'How to Screen Against the US Consolidated Screening List (CSL)',
+    slug: 'how-to-screen-consolidated-screening-list',
+    meta_description: 'A complete guide to screening against the U.S. Consolidated Screening List — what it is, who needs to screen, how manual screening fails, and how automated tools work.',
+    published: true,
+    content: `# How to Screen Against the US Consolidated Screening List (CSL)
+
+## The Short Answer
+
+The Consolidated Screening List (CSL) is the government's master database of restricted parties. It aggregates 14 federal screening lists into a single search tool maintained by the Bureau of Industry and Security (BIS). Before you export anything from the United States, you are legally required to screen every counterparty against it. Not "good to do" — required.
+
+This guide explains what the CSL is, who needs to screen against it, how manual screening works, why it's error-prone, and how to do it correctly.
+
+## What Is the Consolidated Screening List?
+
+The CSL is maintained by BIS at the Department of Commerce. It pulls together restricted party lists from 14 federal agencies into one searchable database.
+
+| List | Agency | What it covers |
+|---|---|---|
+| Specially Designated Nationals (SDN) | OFAC/Treasury | Sanctioned individuals and entities |
+| Entity List | BIS | Parties requiring a license for specific exports |
+| Denied Persons List (DPL) | BIS | Individuals/entities denied export privileges |
+| Unverified List (UVL) | BIS | Parties BIS could not verify for end-use checks |
+| Military End User (MEU) List | BIS | Chinese and Russian military-linked entities |
+| Sectoral Sanctions Identifications (SSI) | OFAC | Russian financial/energy/defense sectors |
+| Debarred Parties List | State/DDTC | Parties convicted of ITAR violations |
+| Nonproliferation Sanctions | State | Entities involved in WMD proliferation |
+
+The CSL contains 25,400+ entries as of 2026. It's updated frequently — new parties are added weekly, sometimes daily.
+
+## Who Needs to Screen Against the CSL?
+
+Any U.S. person or entity involved in an export transaction has screening obligations. This includes:
+
+- Exporters and re-exporters shipping goods, software, or technology from the U.S.
+- Manufacturers producing controlled items subject to EAR or ITAR
+- Freight forwarders and customs brokers handling export documentation
+- Financial institutions processing letters of credit or trade finance for exports
+
+The standard under EAR and OFAC regulations: you are expected to screen every counterparty before every transaction. "We didn't know" is not a defense. Regulators use a "knew or should have known" standard.
+
+## How to Screen Against the CSL: The Manual Approach
+
+The government provides a free search tool at trade.gov/consolidated-screening-list. You type a name, hit search, and get back any matches.
+
+The manual approach works for one-off checks. For a single customer query, the government tool is adequate.
+
+**The core limitation:** the government search tool uses exact or near-exact string matching. If your counterparty's name appears in a slightly different format on the CSL, you may not get a match.
+
+## Common CSL Screening Mistakes
+
+### 1. Relying on exact name matches only
+
+Names on restricted party lists may appear in multiple formats:
+
+- Transliteration differences ("Zhang Wei" vs "Zhang Wei (張偉)")
+- Suffix variations ("Corp" vs "Corporation" vs no suffix)
+- Abbreviated company names
+
+An exact-match search misses real risks. If you only search "Huawei," you might catch the obvious entry. But a subsidiary listed differently might not appear.
+
+### 2. Checking only one or two lists
+
+A counterparty might appear on the BIS Entity List while being clear on OFAC's SDN list. Many companies check OFAC and stop there — missing BIS restrictions entirely.
+
+### 3. Ignoring aliases and operating names
+
+Entities on restricted lists often appear under their formal name, their trading name, or a foreign-language transliteration. A single-format search misses these variants.
+
+### 4. Not screening transaction intermediaries
+
+Screening your direct customer is not enough. Freight forwarders, banks handling payment, and end-users all count as parties to the transaction.
+
+### 5. Screening once and never rescreening
+
+The CSL updates constantly. A vendor who was clear six months ago might be added to the Entity List today.
+
+## How Automated CSL Screening Works
+
+Automated screening tools address the gaps in manual searches by using:
+
+**Fuzzy name matching** — Algorithms that find similar names, not just exact matches. They account for spelling variations, transliterations, abbreviations, and phonetic matches.
+
+**Batch processing** — Upload your entire customer or vendor list as a CSV. The tool screens all names at once — doing this manually on trade.gov would take days.
+
+**Audit trail generation** — Every automated search produces a timestamped record with the entity screened, lists checked, and result.
+
+**Alias resolution** — Some tools maintain expanded name variant databases, generating multiple search variants for each name to catch transliterations and operating names automatically.
+
+## Step-by-Step: Screen Your First Counterparty with ScreenShield
+
+**Step 1:** Go to screenshield.dev and enter a name. For a company, include the country — "Huawei, China" gives better results than "Huawei" alone.
+
+**Step 2:** Review the results. ScreenShield returns matches ranked by confidence score.
+
+**Step 3:** If a match appears, stop and investigate. Do not proceed with the transaction until the match is resolved.
+
+**Step 4:** Document the result. ScreenShield logs every search automatically with a timestamp, entity screened, and result.
+
+**Step 5:** Schedule rescreening. For active vendors or customers, set a rescreening schedule.
+
+## The Risk of Getting This Wrong
+
+Cadence Design Systems paid $140 million to BIS for exporting controlled integrated circuits to Huawei — a company on multiple restricted lists. Cadence had a compliance team. The violations persisted for years anyway.
+
+Civil penalties under EAR reach $364,992 per violation. Criminal penalties — for willful violations — can include 20 years in prison and $1 million per violation. Regulators count every shipment as a separate violation.
+
+## Start Screening Correctly
+
+The CSL is not optional compliance theater. It's the federal government's record of who you cannot do business with — and "I didn't check" is never a valid excuse.
+
+ScreenShield screens against the full Consolidated Screening List with fuzzy matching, batch processing, and timestamped audit logs.
+
+[Screen your first counterparty free at screenshield.dev](https://screenshield.dev/signup)`,
+  },
+];
+
+async function seed() {
+  const client = await pool.connect();
+  try {
+    for (const post of POSTS) {
+      const existing = await client.query('SELECT id FROM blog_posts WHERE slug = $1', [post.slug]);
+      if (existing.rows.length > 0) {
+        console.log(`✓ Blog post "${post.slug}" already exists (id=${existing.rows[0].id}). Skipping.`);
+        continue;
+      }
+
+      const { rows } = await client.query(
+        `INSERT INTO blog_posts (title, slug, content, meta_description, published)
+         VALUES ($1, $2, $3, $4, $5)
+         RETURNING id, slug`,
+        [post.title, post.slug, post.content, post.meta_description, post.published]
+      );
+
+      console.log(`✓ Created blog post: "${rows[0].slug}" (id=${rows[0].id})`);
+    }
+  } finally {
+    client.release();
+    await pool.end();
+  }
+}
+
+seed().catch((err) => {
+  console.error('Seed failed:', err.message);
+  process.exit(1);
+});

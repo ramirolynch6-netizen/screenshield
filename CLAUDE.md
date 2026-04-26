@@ -60,6 +60,47 @@ ScreenShield is an export compliance / denied-party screening SaaS. Companies up
 - Blog posts are stored in the `blog_posts` table with markdown `content`.
 - `GET /blog/:slug` reads the post, renders markdown to HTML via `marked`, and injects it into `public/blog-post.html` by replacing `__POST_TITLE__`, `__POST_CONTENT_HTML__`, etc. placeholders.
 
+### Blog Post Style Guide
+
+All blog posts must follow this format for consistency:
+
+**Structure**
+- `# H1` — post title (matches the `title` column, appears once at the top of `content`)
+- `## H2` — major section headers
+- `### H3` — subsections within a section
+- Short paragraphs (2–4 sentences). One idea per paragraph.
+- Content flow: Context/hook → Problem → Solution → CTA
+
+**Formatting rules**
+- Use `**bold**` for key concepts, regulatory terms, penalties, and warnings
+- Use bullet lists for enumerable items (lists of 3+ items); avoid long prose lists
+- Use numbered lists only for sequential steps
+- Use tables for comparisons (e.g. EAR vs ITAR, CSL list breakdown)
+- Use `>` blockquotes for direct quotes from regulators or official sources
+- Horizontal rules (`---`) to separate the main content from further reading / footer sections
+
+**Tone**
+- Authoritative and practical — written for compliance-aware business owners and operators, not lawyers
+- No fluff. Every paragraph should deliver specific, actionable information
+- Avoid marketing language in the body. The CTA at the end is the only sales moment
+
+**CTA pattern** (end of every post)
+```
+[Screen your first name free — takes 10 seconds](https://screenshield.dev/signup)
+```
+Or a variation pointing to `screenshield.dev/signup`. Keep it one line, no surrounding hype.
+
+**Cross-linking** — link to related posts by slug at the bottom under a `---` divider:
+```markdown
+---
+*Related: [Post Title](/blog/slug)*
+```
+
+**Adding a new post**
+1. Write the content following this style guide
+2. Add it to `scripts/seed-blog-posts.js` using the same `{ title, slug, meta_description, published, content }` shape
+3. Run the seed script against the target database — it is idempotent and will skip existing slugs
+
 ### Database migrations
 
 - `migrate.js` runs on `npm run migrate`. It creates core tables idempotently, then runs files from `migrations/` in filename sort order, tracking applied migrations in `_migrations`.
