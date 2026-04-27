@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -41,30 +44,48 @@ jobs:
           echo "image=$IMAGE_TAG" >> $GITHUB_OUTPUT
 
       - name: Deploy to Lightsail
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          APP_URL: ${{ secrets.APP_URL }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          IMAGE_TAG: ${{ steps.push.outputs.image }}
         run: |
-          aws lightsail create-container-service-deployment \
-            --service-name container-service-2 \
-            --containers "{
-              \"screenshield\": {
-                \"image\": \"${{ steps.push.outputs.image }}\",
-                \"environment\": {
-                  \"DATABASE_URL\": \"${{ secrets.DATABASE_URL }}\",
-                  \"JWT_SECRET\": \"${{ secrets.JWT_SECRET }}\",
-                  \"APP_URL\": \"${{ secrets.APP_URL }}\",
-                  \"STRIPE_SECRET_KEY\": \"${{ secrets.STRIPE_SECRET_KEY }}\",
-                  \"STRIPE_WEBHOOK_SECRET\": \"${{ secrets.STRIPE_WEBHOOK_SECRET }}\",
-                  \"INDEXNOW_KEY\": \"${{ secrets.INDEXNOW_KEY }}\"
-                },
-                \"ports\": {\"3000\": \"HTTP\"}
-              }
-            }" \
-            --public-endpoint '{
-              "containerName": "screenshield",
-              "containerPort": 3000,
-              "healthCheck": {
-                "path": "/",
-                "intervalSeconds": 10,
-                "timeoutSeconds": 5,
-                "successCodes": "200-499"
-              }
-            }'
+          python3 - <<'EOF'
+          import json, os, subprocess
+
+          containers = {
+            "screenshield": {
+              "image": os.environ["IMAGE_TAG"],
+              "environment": {
+                "DATABASE_URL":        os.environ.get("DATABASE_URL", ""),
+                "JWT_SECRET":          os.environ.get("JWT_SECRET", ""),
+                "APP_URL":             os.environ.get("APP_URL", ""),
+                "STRIPE_SECRET_KEY":   os.environ.get("STRIPE_SECRET_KEY", ""),
+                "STRIPE_WEBHOOK_SECRET": os.environ.get("STRIPE_WEBHOOK_SECRET", ""),
+                "INDEXNOW_KEY":        os.environ.get("INDEXNOW_KEY", ""),
+              },
+              "ports": {"3000": "HTTP"}
+            }
+          }
+
+          endpoint = {
+            "containerName": "screenshield",
+            "containerPort": 3000,
+            "healthCheck": {
+              "path": "/",
+              "intervalSeconds": 10,
+              "timeoutSeconds": 5,
+              "successCodes": "200-499"
+            }
+          }
+
+          subprocess.run([
+            "aws", "lightsail", "create-container-service-deployment",
+            "--service-name", "container-service-2",
+            "--containers", json.dumps(containers),
+            "--public-endpoint", json.dumps(endpoint),
+          ], check=True)
+          EOF
