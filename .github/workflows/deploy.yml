@@ -27,6 +27,21 @@ jobs:
             "https://s3.us-west-2.amazonaws.com/lightsailctl/latest/linux-amd64/lightsailctl"
           sudo chmod +x /usr/local/bin/lightsailctl
 
+      - name: Validate required secrets
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "ERROR: DATABASE_URL secret is not set"
+            exit 1
+          fi
+          if [ -z "$JWT_SECRET" ]; then
+            echo "ERROR: JWT_SECRET secret is not set"
+            exit 1
+          fi
+          echo "Required secrets present ✓"
+
       - name: Build Docker image
         run: docker build -t screenshield:latest .
 
