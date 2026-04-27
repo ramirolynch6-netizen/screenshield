@@ -1,0 +1,62 @@
+name: Deploy to Lightsail
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-2
+
+      - name: Build Docker image
+        run: docker build -t screenshield:latest .
+
+      - name: Push image to Lightsail
+        id: push
+        run: |
+          IMAGE_TAG=$(aws lightsail push-container-image \
+            --service-name container-service-2 \
+            --label screenshield \
+            --image screenshield:latest \
+            --output text \
+            --query 'registeredContainerImage')
+          echo "image=$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+      - name: Deploy to Lightsail
+        run: |
+          aws lightsail create-container-service-deployment \
+            --service-name container-service-2 \
+            --containers "{
+              \"screenshield\": {
+                \"image\": \"${{ steps.push.outputs.image }}\",
+                \"environment\": {
+                  \"DATABASE_URL\": \"${{ secrets.DATABASE_URL }}\",
+                  \"JWT_SECRET\": \"${{ secrets.JWT_SECRET }}\",
+                  \"APP_URL\": \"${{ secrets.APP_URL }}\",
+                  \"STRIPE_SECRET_KEY\": \"${{ secrets.STRIPE_SECRET_KEY }}\",
+                  \"STRIPE_WEBHOOK_SECRET\": \"${{ secrets.STRIPE_WEBHOOK_SECRET }}\",
+                  \"INDEXNOW_KEY\": \"${{ secrets.INDEXNOW_KEY }}\"
+                },
+                \"ports\": {\"3000\": \"HTTP\"}
+              }
+            }" \
+            --public-endpoint '{
+              "containerName": "screenshield",
+              "containerPort": 3000,
+              "healthCheck": {
+                "path": "/",
+                "intervalSeconds": 10,
+                "timeoutSeconds": 5,
+                "successCodes": "200-499"
+              }
+            }'
