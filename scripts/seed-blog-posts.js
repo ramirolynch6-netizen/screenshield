@@ -551,6 +551,106 @@ ScreenShield screens against the full Consolidated Screening List with fuzzy mat
 
 [Screen your first counterparty free at screenshield.dev](https://screenshield.dev/signup)`,
   },
+  {
+    title: "Solventum's $1.6M BIS Settlement: What EAR99 Exporters Must Know About Entity List Screening",
+    slug: 'solventum-16m-bis-settlement-ear99-entity-list',
+    meta_description: "Solventum paid $1.6M to BIS for shipping EAR99 membrane contactors to SMIC South and NSI — both on the Entity List. Here's what went wrong and what every exporter must learn.",
+    published: true,
+    content: `# Solventum's $1.6M BIS Settlement: What EAR99 Exporters Must Know About Entity List Screening
+
+In March 2026, the Bureau of Industry and Security (BIS) settled with Solventum Corporation — a global medical products company spun off from 3M — for **$1.6 million**. The violations involved a product classified as **EAR99**: the lowest possible export control classification, requiring no license for most destinations. The problem wasn't the classification. It was who received the shipment.
+
+This case is a direct warning for any company that exports commercial or industrial goods and assumes EAR99 means no compliance exposure.
+
+## What Happened
+
+Solventum manufactures Liqui-Cel Membrane Contactors — fluid processing components used in semiconductor fabrication to control dissolved gas in liquid streams. The contactors are classified **EAR99**, meaning they carry no Export Control Classification Number and are generally exportable without a license.
+
+BIS charged Solventum with two separate violations of **15 C.F.R. § 764.2(b)** — causing, aiding, or abetting exports to parties on the **Entity List** without the required authorization.
+
+### Charge 1: SMIC South (2023–2024)
+
+Between December 28, 2023, and January 5, 2024, Solventum transferred **87 Contactors** valued at approximately **$931,355** destined for Semiconductor Manufacturing South China Corporation ("SMIC South") — a party on the Entity List.
+
+The transaction was routed through a Hong Kong-based intermediary as the Foreign Principal Party in Interest, with a U.S. freight forwarder handling export. Solventum was listed as the U.S. Principal Party in Interest on the Electronic Export Information filing. SMIC South was listed as the Ultimate Consignee.
+
+**Solventum knew.** Its own sales personnel had generated an internal order form in November 2022 with "Shanghai SMSC Project" in the end user name field — and the January 2023 purchase order from the Hong Kong intermediary contained "SMSC" (an alias for SMIC South) in the item description field. Both Solventum and the intermediary acknowledged that 87 of the ordered Contactors were intended for SMIC South.
+
+BIS had **partially suspended Solventum's export licenses** as they pertained to SMIC South on November 16, 2023. Solventum's compliance team conducted an internal review and halted pending SMIC South shipments — but failed to connect the January 2023 Purchase Order to SMIC South. Solventum never applied for a new license covering that transaction.
+
+The 70 Contactors already transferred to the freight forwarder were exported to China on or about January 9, 2024. The remaining 17 were transferred on January 5, 2024. BIS contacted Solventum on January 8 — after 70 units had already left the country. Solventum then stopped the remaining 23 Contactors still in the U.S. from shipping.
+
+### Charge 2: NSI (2021)
+
+On or about January 1, 2021, Solventum aided in the export of **9 Contactors** valued at approximately **$90,893** to Ningbo Semiconductor International Corporation ("NSI"), also a party on the Entity List.
+
+Solventum had received a purchase order from a China-based intermediary in November 2020 for 30 Contactors, with 9 of them earmarked for NSI. Solventum's own internal order form listed NSI in the "end user name" field. **NSI was added to the Entity List on December 18, 2020** — before Solventum transferred the items. Solventum did not apply for a BIS license and transferred the Contactors to the freight forwarder on January 1, 2021.
+
+## What the Law Requires
+
+Under **§ 744.11** of the EAR, a license is required to export, reexport, or transfer any item subject to the EAR — regardless of classification — when a party on the Entity List is a party to the transaction. EAR99 provides no exemption.
+
+**§ 748.5(c)–(f)** defines "party to the transaction" broadly: it includes the purchaser, intermediate consignee, ultimate consignee, and end user. Routing a transaction through an intermediary does not remove the obligation to identify and screen the ultimate destination.
+
+As the **U.S. Principal Party in Interest**, Solventum was responsible for compliance with the EAR even when the export was structured as a routed transaction. Delegating logistics to a freight forwarder does not transfer legal liability.
+
+## Five Lessons From This Enforcement Action
+
+### 1. EAR99 does not mean "no screening required"
+
+The most dangerous misconception in export compliance is that EAR99 items require no due diligence. **EAR99 only eliminates the license requirement based on the item's classification.** If any party to the transaction — buyer, intermediary, freight forwarder, end user, or beneficial owner — appears on the Entity List, a license is required regardless of what you're shipping.
+
+Solventum's Contactors had no ECCN. They still cost the company $1.6 million.
+
+### 2. The end user field in your own systems is a red flag detector
+
+Both violations involved internal order forms that named the Entity Listed party in the **"end user name" field**. In the SMIC South case, the purchase order itself contained the entity's alias in the item description. These red flags were present in Solventum's own documents before either shipment left the United States.
+
+A compliance program that screens counterparty names at order intake — including names entered in end user, consignee, and item description fields — would have triggered a review before these transactions progressed.
+
+### 3. License suspension must trigger an audit of all in-flight transactions
+
+When BIS partially suspended Solventum's SMIC South licenses in November 2023, Solventum's compliance team ran a review. The review failed to connect the January 2023 Purchase Order — placed eleven months earlier by an intermediary using an alias — to SMIC South.
+
+When export licenses are suspended, revoked, or expire, the correct response is to audit every pending order and in-transit shipment for potential linkage to the affected party. Screening only new orders is insufficient.
+
+### 4. Routed export transactions don't transfer compliance responsibility
+
+Both violations involved transactions structured to route goods through intermediaries. In both cases, Solventum remained the USPPI and remained legally responsible for the EAR compliance of the transaction. The EAR explicitly states that delegating export functions does not relieve the USPPI of responsibility.
+
+If you are selling goods that will ultimately be exported from the United States — even if a third party handles the paperwork — you are responsible for knowing who the ultimate consignee is.
+
+### 5. Cooperation and self-disclosure matter, but don't eliminate liability
+
+The settlement agreement notes that Solventum **assisted BIS's investigation** and stopped the 23 remaining Contactors from shipping once BIS contacted them. The settlement also references a **Voluntary Self-Disclosure**. These factors contributed to a negotiated penalty rather than a maximum administrative sanction — the per-violation cap was $374,474, meaning the maximum exposure for two charges was substantially higher.
+
+Cooperation reduces penalties. It does not eliminate them. The best outcome is preventing the violation in the first place.
+
+## The Pattern BIS Is Targeting
+
+The Solventum case follows a pattern now common in BIS enforcement: **commercial goods with no ECCN, routed through intermediaries, to semiconductor-related Chinese entities on the Entity List**. SMIC South and NSI are both semiconductor manufacturers. The Contactors are used in semiconductor fabrication. The items themselves are unremarkable — the problem was entirely the destination.
+
+BIS has signaled repeatedly that it prioritizes enforcement related to semiconductor supply chains and China-based Entity Listed parties. If your company sells industrial components, chemicals, materials, or equipment used in electronics manufacturing, and any part of your customer base is in China, Hong Kong, or other regions with high-risk supply chains — you are operating in BIS's enforcement focus area.
+
+## What to Do Now
+
+Effective screening for Entity List exposure requires:
+
+- **Screening all transaction parties** — not just direct customers, but stated end users, intermediaries named in purchase orders, and parties appearing in internal order forms
+- **Rescreening when list updates occur** — Entity List additions happen frequently; a party that was clean at order placement may be restricted by the time of shipment
+- **Auditing in-flight orders when licenses change** — any license suspension, expiration, or revocation should trigger a review of all pending transactions involving the affected party or related entities
+- **Documenting every screen** — the timestamp, the party name screened, and the result create the paper trail that demonstrates reasonable care
+
+EAR99 is not a compliance shortcut. The Solventum case makes that explicit.
+
+---
+
+[Screen your first name free — takes 10 seconds](https://screenshield.dev/signup)
+
+---
+
+_Related: [How Cadence Paid $140M for Denied Party Screening Failures — And What SMBs Can Learn](/blog/cadence-140m-bis-penalty-denied-party-screening)_`,
+  },
 ];
 
 async function seed() {
