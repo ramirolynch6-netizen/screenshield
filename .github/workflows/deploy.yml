@@ -70,6 +70,7 @@ jobs:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
           IMAGE_TAG: ${{ steps.push.outputs.image }}
         run: |
           python3 - <<'EOF'
@@ -88,6 +89,7 @@ jobs:
                 "STRIPE_SECRET_KEY":     env("STRIPE_SECRET_KEY"),
                 "STRIPE_WEBHOOK_SECRET": env("STRIPE_WEBHOOK_SECRET"),
                 "INDEXNOW_KEY":          env("INDEXNOW_KEY"),
+                "ADMIN_SECRET":          env("ADMIN_SECRET"),
               },
               "ports": {"3000": "HTTP"}
             }
