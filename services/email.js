@@ -7,7 +7,7 @@
  * 3. Console.log fallback (dev/test mode)
  */
 
-const FROM_ADDRESS = 'screenshield@polsia.app';
+const FROM_ADDRESS = 'outreach@screenshield.dev';
 
 async function sendEmail({ to, subject, htmlBody, textBody }) {
   const polsiaApiKey = process.env.POLSIA_API_KEY || process.env.POLSIA_API_TOKEN;
@@ -171,7 +171,7 @@ async function sendPasswordResetEmail({ to, resetUrl, name }) {
                 ScreenShield — Export Compliance Screening
               </p>
               <p style="margin:4px 0 0;color:#475569;font-size:12px;">
-                Sent from screenshield@polsia.app
+                Sent from outreach@screenshield.dev
               </p>
             </td>
           </tr>
@@ -196,7 +196,7 @@ This link expires in 1 hour and can only be used once.
 If you didn't request a password reset, you can safely ignore this email.
 
 —
-ScreenShield | screenshield@polsia.app
+ScreenShield | outreach@screenshield.dev
 `;
 
   return sendEmail({ to, subject, htmlBody, textBody });
