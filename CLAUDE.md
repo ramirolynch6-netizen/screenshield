@@ -103,6 +103,41 @@ Or a variation pointing to `screenshield.dev/signup`. Keep it one line, no surro
 _Related: [Post Title](/blog/slug)_
 ```
 
+**SEO keyword strategy**
+
+Every post must target a specific primary keyword. The keyword should appear naturally in the H1, at least one H2, the meta description, and the slug — not stuffed, just used where it fits.
+
+*Primary keyword clusters (use one as the post's focus):*
+
+- **denied party screening** — the exact product category; the default anchor term for most posts
+- **restricted party screening** — high-volume synonym; currently undertargeted, needs dedicated coverage
+- **export compliance screening** — broader term that captures readers earlier in the funnel
+- **OFAC screening / sanctions screening** — OFAC is the most recognized list; posts targeting these terms reach a wider audience beyond export-specific searches
+- **BIS entity list screening** — high-intent; BIS enforcement is the most common penalty context
+- **consolidated screening list (CSL)** — informational; attracts researchers and compliance practitioners
+
+*Secondary keywords to weave in naturally wherever relevant:*
+
+- export control compliance, EAR compliance, ITAR compliance
+- denied parties, restricted parties, sanctioned parties (use the term most natural to the sentence)
+- audit trail, screening record, compliance documentation
+- fuzzy name matching, alias screening
+- batch screening, automated screening
+
+*Rules:*
+
+- Pick **one primary keyword per post** and write the post around that query. Do not try to target multiple primary keywords in one article.
+- Use synonyms and related terms naturally throughout — search engines understand semantic variation. Do not repeat the exact primary keyword more than once per paragraph.
+- Never force a keyword into a sentence where it sounds unnatural. If a keyword doesn't fit organically, rephrase the sentence or omit it.
+- Avoid **keyword cannibalization**: before writing a new post, check whether an existing post already targets the same primary keyword. If so, either differentiate the angle substantially or update the existing post instead of creating a new one.
+
+*Undertargeted areas as of 2026 — good topics for future posts:*
+
+- "restricted party screening" (no post directly targets this term)
+- "OFAC screening" or "sanctions screening" (covered in passing across posts, never as a primary focus)
+- "export compliance software" or "denied party screening tool" (commercial-intent; no post targets a buyer evaluating tools)
+- Use-case posts: exporters in e-commerce, SaaS companies selling internationally, freight forwarders
+
 **Adding a new post**
 
 1. Write the content following this style guide
