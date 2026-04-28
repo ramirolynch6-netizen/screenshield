@@ -46,6 +46,19 @@ jobs:
           fi
           echo "Required secrets present ✓"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Seed blog posts
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/seed-blog-posts.js
+
       - name: Build Docker image
         run: docker build -t screenshield:latest .
 
