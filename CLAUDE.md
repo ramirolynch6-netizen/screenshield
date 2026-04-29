@@ -5,17 +5,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-# Start the server (requires DATABASE_URL env var)
+# Start the server — reads .env automatically via --env-file=.env
+npm run dev
+
+# Or with an inline connection string
 DATABASE_URL="postgresql://..." npm run dev
 
 # Run database migrations (run after adding a new migration file)
 DATABASE_URL="postgresql://..." npm run migrate
 
-# Full build: migrate + seed blog post (used on deploy)
-DATABASE_URL="postgresql://..." npm run build
+# Seed all blog posts (idempotent — skips existing slugs)
+DATABASE_URL="postgresql://..." node scripts/seed-blog-posts.js
 ```
 
 There is no test suite and no linter configured.
+
+> **Note:** `npm run build` (used in CI) runs migrate + seeds a single post via `scripts/seed-cadence-blog-post.js`. To seed all posts locally, run `seed-blog-posts.js` directly as shown above.
 
 ## Environment Variables
 
@@ -29,6 +34,7 @@ There is no test suite and no linter configured.
 | `INDEXNOW_KEY`          | No       | Bing/Yandex IndexNow ownership key                                                   |
 | `POLSIA_ANALYTICS_SLUG` | No       | Injected into `index.html` as `__POLSIA_SLUG__` at serve time                        |
 | `PORT`                  | No       | Server port (default 3000)                                                           |
+| `ADMIN_SECRET`          | No       | Protects admin blog API (`/api/admin/blog/*`). Without it, all admin routes return 503. Pass as `x-admin-secret` header. |
 
 ## Architecture
 
@@ -55,10 +61,11 @@ ScreenShield is an export compliance / denied-party screening SaaS. Companies up
 - `POST /api/stripe/webhook` handles `checkout.session.completed` — determines tier from `amount_total` (≥$149 → business, ≥$49 → pro) and updates the user row.
 - `POST /api/stripe/confirm-upgrade` is a fallback called from the success redirect; it only upgrades (never downgrades) and prevents session replay across users.
 
-### Blog (SSR)
+### Blog (SSR + admin API)
 
 - Blog posts are stored in the `blog_posts` table with markdown `content`.
-- `GET /blog/:slug` reads the post, renders markdown to HTML via `marked`, and injects it into `public/blog-post.html` by replacing `__POST_TITLE__`, `__POST_CONTENT_HTML__`, etc. placeholders.
+- `GET /blog/:slug` (in `server.js`) reads the post, renders markdown to HTML via `marked`, and injects it into `public/blog-post.html` by replacing `__POST_TITLE__`, `__POST_CONTENT_HTML__`, etc. placeholders.
+- `routes/blog.js` provides the admin CRUD API (`GET/POST/PUT/DELETE /api/admin/blog`) protected by `x-admin-secret` header matching `ADMIN_SECRET`. It also exposes the public read API (`GET /api/blog`, `GET /api/blog/:slug`) and auto-pings search engines on publish/update.
 
 ### Blog Post Style Guide
 
@@ -160,4 +167,4 @@ A fire-and-forget middleware in `server.js` inserts into `page_views` on every G
 
 ### Deployment
 
-Deployed on an Amazon Lightsail container service. Build command is `npm install` only — migrations must be run manually or via `npm run build` locally. SSL is disabled for `localhost` connections and enabled (with `rejectUnauthorized: false`) for all other hosts.
+Deployed on Amazon Lightsail container service. Build command is `npm install` only — migrations must be run manually or via `npm run build` before deploying schema changes. SSL is disabled for `localhost` connections and enabled (with `rejectUnauthorized: false`) for all other hosts.
