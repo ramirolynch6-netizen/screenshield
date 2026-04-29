@@ -88,6 +88,13 @@ All blog posts must follow this format for consistency:
 - Use `>` blockquotes for direct quotes from regulators or official sources
 - Horizontal rules (`---`) to separate the main content from further reading / footer sections
 
+**Sources**
+
+- **Bias toward official government sources** — BIS, OFAC, DDTC, Census Bureau, State Department, and similar `.gov` authorities are the ground truth for regulatory claims. Prefer citing these directly over secondary sources or other blogs.
+- Any claim about what a regulation requires, what a penalty entails, or what a list covers must trace back to an official source.
+- Use `>` blockquotes for direct quotes from official sources (regulations, enforcement notices, agency guidance).
+- Linking to `.gov` pages is encouraged — it signals authority to both readers and search engines (Google treats compliance as YMYL).
+
 **Tone**
 
 - Authoritative and practical — written for compliance-aware business owners and operators, not lawyers

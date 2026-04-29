@@ -605,7 +605,7 @@ ScreenShield screens against all 13 US government denied party lists — includi
 
 Every screening is logged with a timestamp, giving you an audit-ready record that demonstrates due diligence.
 
-[Screen your first name free — no credit card required →](https://screenshield.polsia.app/signup)
+[Screen your first name free — no credit card required →](https://screenshield.dev/signup)
 
 ---
 
