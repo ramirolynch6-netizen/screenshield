@@ -31,7 +31,14 @@ async function main() {
   console.log(`Generating blog post (${publishedTopics.length} topics already covered)...\n`);
 
   const systemPrompt = buildSystemPrompt(claudeMd, publishedTopics);
-  const post = await callClaude(client, systemPrompt);
+
+  // First pass with Sonnet to discover which keyword Claude picks.
+  // If it's high-value, re-run with Opus for better quality.
+  let post = await callClaude(client, systemPrompt, '');
+  if (pickModel(post.targetKeyword) === 'claude-opus-4-7') {
+    console.log('\nHigh-value keyword detected — re-running with Opus for higher quality...\n');
+    post = await callClaude(client, systemPrompt, post.targetKeyword);
+  }
 
   // Validate required fields
   for (const field of ['title', 'slug', 'metaDescription', 'content', 'targetKeyword']) {
@@ -104,19 +111,38 @@ OUTPUT FORMAT — respond with a single JSON object and nothing else:
 }`;
 }
 
-async function callClaude(client, systemPrompt) {
+// Keywords where Opus's deeper reasoning justifies the cost premium.
+const HIGH_VALUE_KEYWORDS = [
+  'itar fabrication',
+  'itar subcontractor screening',
+  'itar technical data',
+  'ofac screening',
+  'sanctions screening',
+  'restricted party screening',
+];
+
+function pickModel(keyword = '') {
+  const kw = keyword.toLowerCase();
+  const isHighValue = HIGH_VALUE_KEYWORDS.some(hv => kw.includes(hv));
+  const model = isHighValue ? 'claude-opus-4-7' : 'claude-sonnet-4-6';
+  console.log(`Model: ${model} (keyword: "${keyword || 'unknown'}")`);
+  return model;
+}
+
+async function callClaude(client, systemPrompt, keyword) {
   const today = new Date().toISOString().split('T')[0];
   const messages = [{
     role: 'user',
     content: `Today is ${today}. Use web_search to find recent export compliance enforcement actions, regulatory updates, or industry news relevant to your chosen keyword cluster. Then write the post and return valid JSON only.`,
   }];
 
+  const model = pickModel(keyword);
   let rawText = '';
 
   // Loop handles the rare case where the server-side search loop hits its iteration limit
   while (true) {
     const stream = client.messages.stream({
-      model: 'claude-sonnet-4-6',
+      model,
       max_tokens: 8192,
       tools: [{ type: 'web_search_20250305', name: 'web_search' }],
       system: [{
