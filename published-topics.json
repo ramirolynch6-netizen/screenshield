@@ -42,9 +42,15 @@
     "publishedAt": "2025-01-01T00:00:00Z"
   },
   {
+<<<<<<< HEAD
     "keyword": "OFAC sanctions screening",
     "slug": "ofac-sanctions-screening-2026-enforcement-guide",
     "title": "OFAC Sanctions Screening: 2026 Enforcement Guide",
+=======
+    "keyword": "OFAC screening",
+    "slug": "ofac-screening-2026-guide",
+    "title": "OFAC Screening: 2026 Compliance Guide for U.S. Businesses",
+>>>>>>> 3502b236537a7477b4f01de097c135ffa6d82fed
     "publishedAt": "2026-05-04T12:00:00Z"
   }
 ]
