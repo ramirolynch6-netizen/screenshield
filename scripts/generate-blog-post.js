@@ -87,7 +87,7 @@ HARD CONSTRAINTS
 - Slug: lowercase, hyphens only, no special characters
 - Content: 1,200–1,800 words, markdown, following the Blog Post Style Guide in the guidelines above
 - Primary keyword must NOT appear in the already-published list above
-- Prioritize undertargeted keyword clusters listed in the guidelines (restricted party screening, OFAC screening, sanctions screening, export compliance software)
+- Prioritize undertargeted keyword clusters listed in the guidelines (itar fabrication, itar subcontractor screening, restricted party screening, OFAC screening, sanctions screening, export compliance software)
 - Do not fabricate statistics — only use facts you find via web search
 
 OUTPUT FORMAT — respond with a single JSON object and nothing else:

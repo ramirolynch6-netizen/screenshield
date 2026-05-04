@@ -129,6 +129,7 @@ Every post must target a specific primary keyword. The keyword should appear nat
 - **OFAC screening / sanctions screening** — OFAC is the most recognized list; posts targeting these terms reach a wider audience beyond export-specific searches
 - **BIS entity list screening** — high-intent; BIS enforcement is the most common penalty context
 - **consolidated screening list (CSL)** — informational; attracts researchers and compliance practitioners
+- **ITAR fabrication** — high-traffic cluster (confirmed via site analytics); targets defense article manufacturers and their sub-contractors. The ITAR compliance angle connects naturally to screening: ITAR-regulated fabricators must screen suppliers, sub-contractors, and customers against restricted party lists before sharing technical data or hardware. Posts in this cluster should cover ITAR fabrication compliance obligations and position ScreenShield as the screening tool for defense manufacturers.
 
 *Secondary keywords to weave in naturally wherever relevant:*
 
@@ -151,6 +152,10 @@ Every post must target a specific primary keyword. The keyword should appear nat
 - "OFAC screening" or "sanctions screening" (covered in passing across posts, never as a primary focus)
 - "export compliance software" or "denied party screening tool" (commercial-intent; no post targets a buyer evaluating tools)
 - Use-case posts: exporters in e-commerce, SaaS companies selling internationally, freight forwarders
+- **ITAR fabrication cluster** (receiving significant organic traffic — prioritize):
+  - "ITAR fabrication compliance" — what Tier 1/2 defense manufacturers must do to stay compliant
+  - "ITAR subcontractor screening" — how prime contractors must screen their supply chain
+  - "ITAR technical data sharing" — who you can and can't share controlled technical data with, and how screening fits in
 
 **Adding a new post**
 

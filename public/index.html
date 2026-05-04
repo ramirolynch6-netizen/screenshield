@@ -801,6 +801,123 @@
             font-weight: 600;
         }
 
+        /* === ASSESSMENT === */
+        .assessment {
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .assessment-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .assessment-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #a78bfa;
+            margin-bottom: 1rem;
+        }
+
+        .assessment h2 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            max-width: 680px;
+        }
+
+        .assessment-sub {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+            max-width: 580px;
+            line-height: 1.7;
+        }
+
+        .assessment-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 14px;
+            padding: 2.5rem;
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .assessment-points {
+            flex: 1;
+            min-width: 260px;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .assessment-points li {
+            display: flex;
+            gap: 0.85rem;
+            align-items: flex-start;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .assessment-points li::before {
+            content: '✓';
+            color: #a78bfa;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 0.05rem;
+            flex-shrink: 0;
+        }
+
+        .assessment-cta-block {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            min-width: 220px;
+        }
+
+        .assessment-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.75rem;
+            background: rgba(167, 139, 250, 0.15);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            color: #c4b5fd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .assessment-cta:hover {
+            background: rgba(167, 139, 250, 0.25);
+            border-color: rgba(167, 139, 250, 0.5);
+        }
+
+        .assessment-cta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .assessment-cta-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.5;
+        }
+
         @media (max-width: 640px) {
             .hero-stats { gap: 1.5rem; }
             .penalty-card { flex-direction: column; text-align: center; }
@@ -813,6 +930,8 @@
             .trust-divider { display: none; }
             .trust-bar-inner { gap: 1.5rem; }
             .step-connector { display: none; }
+            .assessment-card { gap: 2rem; }
+            .assessment-cta { width: 100%; }
         }
     </style>
 </head>
@@ -832,6 +951,7 @@
             <a href="#comparison">Compare</a>
             <a href="/pricing">Pricing</a>
             <a href="/blog">Blog</a>
+            <a href="#assessment">Free Assessment</a>
             <span id="authNav"></span>
             <a href="/signup" class="nav-cta" id="ctaBtn">Screen Free — No Credit Card</a>
         </div>
@@ -1046,6 +1166,34 @@
                 <div class="faq-item">
                     <div class="faq-q">How current is your screening data?</div>
                     <div class="faq-a">Our database syncs from official government sources (trade.gov) every 12 hours. When OFAC or BIS adds a new name, it's in our system within hours — not weeks.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASSESSMENT -->
+    <section class="assessment" id="assessment">
+        <div class="assessment-inner">
+            <div class="assessment-label">Free Compliance Assessment</div>
+            <h2>Not sure if your compliance process has gaps?</h2>
+            <p class="assessment-sub">
+                We'll review your current screening workflow and tell you exactly where your exposure is — specific to your industry, your lists, and your transaction volume. No sales pitch.
+            </p>
+            <div class="assessment-card">
+                <ul class="assessment-points">
+                    <li>Review of your current screening workflow against BIS, OFAC, and ITAR requirements</li>
+                    <li>Identification of gaps in your denied party and restricted party coverage</li>
+                    <li>Specific recommendations for your business type — manufacturer, distributor, SaaS, or services</li>
+                </ul>
+                <div class="assessment-cta-block">
+                    <a href="mailto:outreach@screenshield.dev?subject=Free%20Compliance%20Assessment" class="assessment-cta">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                        Request Free Assessment
+                    </a>
+                    <p class="assessment-cta-note">Email outreach@screenshield.dev<br>Response within one business day</p>
                 </div>
             </div>
         </div>
