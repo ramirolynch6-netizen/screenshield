@@ -72,7 +72,7 @@ function buildSystemPrompt(claudeMd, publishedTopics) {
 
   return `You are an expert SEO content strategist and blog writer for ScreenShield, a U.S. export compliance SaaS.
 
-Your job: pick an undertargeted primary keyword, research it with web search, then write one complete blog post. You output ONLY a single valid JSON object — no markdown fences, no preamble, no explanation.
+Your job: pick an undertargeted primary keyword, research it with web search, then write one complete blog post. CRITICAL: your entire response must be a single valid JSON object — no markdown fences, no preamble, no explanation, no conversational text. Start your response with { and end with }.
 
 ===== SCREENSHIELD GUIDELINES =====
 ${claudeMd}
@@ -142,10 +142,17 @@ async function callClaude(client, systemPrompt) {
   }
 
   // Strip accidental markdown fences if the model added them
-  const cleaned = rawText
+  let cleaned = rawText
     .replace(/^```(?:json)?\s*/m, '')
     .replace(/\s*```\s*$/m, '')
     .trim();
+
+  // If the model prepended conversational text, extract the JSON object
+  if (!cleaned.startsWith('{')) {
+    const match = cleaned.match(/\{[\s\S]*\}/);
+    if (!match) throw new Error(`No JSON object found in response. Got: ${cleaned.slice(0, 200)}`);
+    cleaned = match[0];
+  }
 
   return JSON.parse(cleaned);
 }
