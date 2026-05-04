@@ -711,6 +711,115 @@ EAR99 is not a compliance shortcut. The Solventum case makes that explicit.
 
 _Related: [How Cadence Paid $140M for Denied Party Screening Failures — And What SMBs Can Learn](/blog/cadence-140m-bis-penalty-denied-party-screening)_`,
   },
+  {
+    title: "Restricted Party Screening: 2026 Compliance Guide",
+    slug: "restricted-party-screening-guide-2026",
+    meta_description: "Restricted party screening covers 12+ U.S. government lists. Learn what changed under the 2025 BIS Affiliates Rule and how to build an audit-ready process.",
+    published: true,
+    content: `# Restricted Party Screening: 2026 Compliance Guide
+
+Most exporters think a quick search of the OFAC Specially Designated Nationals list is enough. It is not. **Restricted party screening** in the United States now spans more than a dozen federal lists administered by four different agencies — and the rules around what counts as a "hit" changed materially in late 2025.
+
+If your last screening process was built before the **BIS Affiliates Rule** took effect, it has gaps. This guide explains what restricted party screening actually requires in 2026, which lists you must check, what the recent regulatory shifts mean for your screening scope, and how to document the process well enough to survive an audit.
+
+## What restricted party screening actually means
+
+<cite index="12-27">Restricted party screening (or denied party screening) refers to the process in which a company checks a potential customer or business partner against one or more of the restricted party lists to ensure they are not doing business with a restricted party.</cite>
+
+The terms **restricted party screening**, **denied party screening**, and **sanctions screening** are often used interchangeably, but there is a meaningful distinction in what happens after a match. <cite index="14-29,14-30,14-31,14-32">Denied parties have had their export privileges revoked entirely, and transactions are blocked with no license path. Restricted parties require specific government authorization before a transaction can proceed. The screening process is the same: checking counterparties against government watch lists. The difference shows up in what you do after a match.</cite>
+
+The screening obligation itself is non-negotiable. <cite index="12-3,12-4">It is important for all exporters to perform restricted party screening of all parties in each transaction. The exporter is ultimately responsible for ensuring that goods do not end up in the hands of any individual or company on any of the restricted party lists.</cite>
+
+## The 12+ U.S. lists you must screen
+
+There is no single "sanctions list." Restricted party screening in the U.S. pulls from at least four agencies, each maintaining multiple lists with their own update schedules.
+
+<cite index="14-10">The Consolidated Screening List at trade.gov pulls from BIS (Entity List, Denied Persons List, Unverified List, Military End-User List), DDTC (Statutorily Debarred Parties), and multiple OFAC lists including the SDN, Foreign Sanctions Evaders, Sectoral Sanctions Identifications, Non-SDN Chinese Military-Industrial Complex Companies, and the CAPTA List.</cite> <cite index="14-11,14-12">Count them up and you pass 12 distinct lists, each updated on its own schedule. Any restricted party screening solution that claims full coverage with a single data feed is leaving gaps.</cite>
+
+The DOD adds another layer. <cite index="14-13,14-14,14-15">The DOD 1286 List adds another layer. Published under the National Defense Authorization Act for FY 2019, this list identifies foreign institutions confirmed as threatening U.S. national security interests. DOD updated the 1286 List on June 24, 2025, adding several new universities.</cite>
+
+| Agency | Key Lists |
+|---|---|
+| **BIS (Commerce)** | Entity List, Denied Persons List, Unverified List, Military End-User List |
+| **OFAC (Treasury)** | SDN, Foreign Sanctions Evaders, Sectoral Sanctions, Non-SDN CMIC, CAPTA |
+| **DDTC (State)** | Statutorily Debarred Parties, AECA Debarred Parties |
+| **DOD** | 1286 List (foreign research institutions of concern) |
+
+The **Consolidated Screening List (CSL)** at trade.gov aggregates many of these. <cite index="15-3,15-4">It's free to use and updated daily, so it's a helpful resource in any export compliance check. The list doesn't readily integrate with enterprise business systems, so high-volume exporters, such as software companies, aren't able to make it part of automated fulfillment processes without additional effort.</cite>
+
+## What changed: the BIS Affiliates Rule and OFAC retention
+
+Two regulatory shifts in 2025 reshaped what "complete" restricted party screening looks like.
+
+### The BIS Affiliates Rule (effective September 29, 2025)
+
+For years, OFAC's **50 Percent Rule** required screeners to check ownership chains for SDN-listed parties. BIS lacked an equivalent rule — until now. <cite index="14-5">The BIS Affiliates Rule, effective September 29, 2025, automatically extends Entity List restrictions to any foreign entity 50% or more owned by a listed party, aligning with OFAC's longstanding 50% rule.</cite>
+
+The practical impact is bigger than it sounds. <cite index="14-17,14-18,14-19">Any entity 50% or more owned by a party on the Entity List or Military End-User List now automatically inherits the same restrictions. The threshold cascades through ownership chains. Company A owns 50% of Company B, which owns 50% of Company C — Company C carries Company A's restrictions even though it has never appeared on any list.</cite>
+
+Name-only screening is no longer enough. <cite index="14-23">The Affiliates Rule closed what used to be the most common evasion route: deals routed through unlisted subsidiaries of listed entities.</cite> If your process screens the transacting entity but never validates ownership, you can pass every name match and still be in violation.
+
+### Longer record retention under OFAC
+
+Documentation requirements also tightened. <cite index="14-7">OFAC now requires a minimum 10-year record retention for screening results under 31 CFR § 501.601, up from the 5-year general BIS practice under 15 CFR § 762.6.</cite>
+
+If your screening tool only stores results for the duration of an annual contract or purges logs after five years, you cannot prove compliance during the OFAC window. **Audit trail length now matters as much as screening accuracy.**
+
+## Penalties make this a board-level risk
+
+The cost of getting screening wrong has scaled with the regulations. <cite index="14-4">BIS civil penalties reach $374,474 per violation as of January 15, 2025, with criminal penalties up to $1 million and 20 years imprisonment under the Export Control Reform Act of 2018.</cite>
+
+These are *per-violation* numbers. A single shipment to a restricted party can trigger dozens of separate violations across the export, the underlying technical data transfer, and any related financial transactions.
+
+## When to screen — and how often
+
+Restricted party screening is not a one-time check at customer onboarding. Lists update daily, and a counterparty that was clean six months ago may not be clean today.
+
+<cite index="12-28,12-29,12-30,12-31,12-32,12-33,12-34,12-35">Restricted party screening isn't a one-time task. It's a common best practice to screen a party multiple times: Account setup: Screen potential new customers and partners. Don't waste time courting a customer if you can't do business with them. Order acceptance: Before confirming a new order, rescreen the party. Restricted party lists can and do get updated. Pre-shipment: Screen a party again before delivering the goods. Before payment release: Make sure a party and its associated banks and intermediaries don't appear on any lists before sending money. Companies should screen all the parties in an export transaction, including the buyer, ultimate consignee, intermediate consignee, freight forwarder, banks, other parties involved in t</cite>he transaction.
+
+The critical takeaway: every party in the chain gets screened, and screening is repeated at each transaction milestone.
+
+## Building a defensible screening process
+
+A process that survives an audit needs five components:
+
+- **Coverage of all 12+ U.S. lists**, plus jurisdictional lists for any country you ship to or transact through (EU, UK OFSI, Canadian, Australian DFAT)
+- **Ownership-chain analysis** to comply with both the OFAC 50% Rule and the BIS Affiliates Rule
+- **Fuzzy name matching** that catches transliteration variants, abbreviations, and aliases without drowning your team in false positives
+- **Re-screening triggers** at onboarding, order acceptance, pre-shipment, and pre-payment
+- **A 10-year audit trail** capturing the exact list version, search parameters, and reviewer disposition for every screen
+
+Special attention is warranted for defense supply chains. <cite index="6-1">Conduct thorough screening of foreign customers, partners, and subcontractors to avoid unauthorized access to ITAR-controlled items or data.</cite> <cite index="6-16,6-17">ITAR requirements "flow down" through the supply chain. This means subcontractors, vendors, and service providers that receive, process, or store ITAR-controlled data must also maintain compliance.</cite>
+
+## Why manual screening breaks at scale
+
+The trade.gov CSL search tool is free, but it has structural limits. It misses lists outside the consolidated set (notably the DOD 1286 List), it does not perform ownership-chain lookups, and it produces no persistent audit log. For a company processing more than a handful of transactions a week, manual screening becomes the bottleneck — and the audit liability.
+
+Automation also reduces noise. <cite index="14-6">AI-assisted screening platforms have demonstrated 20-60% reduction in false positive rates compared to legacy rule-based systems.</cite>
+
+The goal is not just to flag matches. It is to flag *real* matches, document the disposition of every screen, and produce a record that satisfies a regulator looking back five or ten years later.
+
+## Common screening failures regulators look for
+
+- **Screening only the named buyer**, not the freight forwarder, ultimate consignee, or paying bank
+- **No ownership analysis** — a clean name on a 50%-owned subsidiary of a listed entity
+- **Stale list data** — using a screening feed that updates weekly when OFAC publishes mid-week designations
+- **No re-screening** between onboarding and shipment
+- **Lost audit trail** — screening was performed but the record cannot be produced on request
+
+Each of these is the kind of finding that turns a voluntary disclosure into an enforcement action.
+
+---
+
+[Screen your first name free — takes 10 seconds](https://screenshield.dev/signup)
+
+---
+
+_Related: [How to screen against the Consolidated Screening List](/blog/how-to-screen-consolidated-screening-list)_
+
+_Related: [How to screen your vendor list for export compliance](/blog/how-to-screen-vendor-list-export-compliance)_
+`,
+  },
 ];
 
 async function seed() {
