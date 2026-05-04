@@ -711,6 +711,98 @@ EAR99 is not a compliance shortcut. The Solventum case makes that explicit.
 
 _Related: [How Cadence Paid $140M for Denied Party Screening Failures — And What SMBs Can Learn](/blog/cadence-140m-bis-penalty-denied-party-screening)_`,
   },
+  {
+    title: "OFAC Sanctions Screening: 2026 Enforcement Guide",
+    slug: "ofac-sanctions-screening-2026-enforcement-guide",
+    meta_description: "OFAC sanctions screening in 2026: new Sham Transactions guidance, the IMG Academy and GVA Capital cases, and what compliance programs must do to stay clear.",
+    published: true,
+    content: `# OFAC Sanctions Screening: 2026 Enforcement Guide
+
+OFAC sanctions screening used to be treated as a problem for banks and large multinationals. That assumption is no longer safe. <cite index="11-8">In February 2026, OFAC penalized a Florida school for receiving tuition payments, via third parties, from Mexican cartel-related sanctioned parties, which led OFAC to warn that even companies that consider themselves "predominantly domestic" have sanctions risk.</cite>
+
+If a sports academy in Florida can land a seven-figure OFAC settlement for tuition payments it received indirectly, almost any U.S. business with international counterparties — or international customers of customers — can too. This guide explains what OFAC sanctions screening actually requires in 2026, what recent enforcement actions reveal about the agency's priorities, and how to build a screening program that holds up under scrutiny.
+
+## What OFAC sanctions screening means
+
+OFAC sanctions screening is the process of comparing the names of customers, vendors, partners, employees, and counterparties against U.S. government sanctions lists before doing business with them — and continuing to monitor them afterward. <cite index="12-1,12-2">OFAC administers and enforces economic and trade sanctions based on U.S. foreign policy and national security goals. Compliance with OFAC regulations is not optional: violations can result in civil monetary penalties, criminal prosecution, and severe reputational damage.</cite>
+
+The key lists every program needs to cover:
+
+- **The SDN List** — <cite index="12-11,12-12,12-13">OFAC's primary enforcement list and the most critical for compliance. It contains the names of individuals, companies, and other entities (including vessels and aircraft) whose assets must be blocked and with whom U.S. persons are generally prohibited from dealing. The SDN List is updated frequently — sometimes multiple times per week — and must be checked against current versions.</cite>
+- **The Consolidated Sanctions List** — <cite index="12-14,12-15">a list that combines the SDN List with other OFAC-administered lists, including the Sectoral Sanctions Identifications (SSI) List, the Foreign Sanctions Evaders (FSE) List, the Non-SDN Palestinian Legislative Council (NS-PLC) List, and others. Many compliance programs screen against the full Consolidated Sanctions List rather than the SDN List alone.</cite>
+- **Country-based programs** — <cite index="12-10">OFAC maintains over 30 sanctions programs and publishes multiple lists.</cite> Comprehensive embargoes (Iran, North Korea, Cuba, Syria-related restrictions, Russia-related sectoral sanctions) require geographic and end-use screening, not just name matching.
+
+## The 2025–2026 enforcement reality
+
+The scale and direction of OFAC enforcement has shifted. <cite index="11-5,11-6">OFAC took 14 public enforcement actions in 2025, with a focus on violations of Russian sanctions by US non-bank "gatekeepers," such as private equity funds, real estate companies and attorneys. The total value of these enforcement actions was $266 million, with $215 million of that total representing OFAC's penalty notice issued against GVA Capital.</cite>
+
+A few patterns are worth noting:
+
+**Non-financial firms are now squarely in scope.** <cite index="20-2">In 2026, OFAC will intensify its enforcement crackdown on gatekeepers – professional service providers such as investment advisors, accountants, attorneys and providers of trust and corporate services – who fail to properly understand and mitigate sanctions risks associated with their provision of services.</cite> <cite index="20-4">OFAC enforcement actions targeted players in the private equity, venture capital, real estate and legal markets – a focus that will continue in the year ahead.</cite>
+
+**Indirect exposure is enough to trigger a penalty.** <cite index="11-1">In February 2026, OFAC announced a $1.7 million settlement with IMG Academy, a Florida school and training facility, for receiving, through third-parties, tuition payments from Mexican cartel-related sanctioned parties over the course of several</cite> years. The payments did not come directly from designated persons — they were routed through intermediaries. OFAC still held the school liable.
+
+**Securities and fintech platforms face the same screening bar as banks.** <cite index="15-2,15-3">The TradeStation Securities case ($1.1M in 2026) demonstrates that securities platforms face the same screening obligations as banks. Registered investment advisers must also screen their investor base and portfolio companies for OFAC compliance, particularly when managing international capital.</cite>
+
+**Cartels are now sanctions targets.** <cite index="20-7,20-8">In 2026, the U.S. will continue to rely on counterterrorism and counternarcotics sanctions to advance its security interests in the region – efforts that are now reinforced by the threat of kinetic action. The Trump Administration has already designated numerous cartels and gangs as Foreign Terrorist Organizations (FTOs), creating additional secondary sanctions risks in addition to criminal and civil liability.</cite>
+
+## The 2026 "Sham Transactions" guidance changes the diligence bar
+
+On March 31, 2026, OFAC raised the bar for what counts as adequate sanctions screening. <cite index="17-1,17-2">The Treasury Department's Office of Foreign Assets Control issued new guidance on "Sham Transactions and Sanctions Evasion." This Guidance confirms and formalizes what a series of recent enforcement actions has made clear: while OFAC's long-standing 50% Rule is still in place, it is a floor, not a ceiling, to corporate diligence. According to the Guidance, it is important to look "beyond legal formalities to underlying practical and economic realities."</cite>
+
+The 50% Rule itself has not gone away. <cite index="17-17">According to OFAC's 50% Rule, "any entity owned in the aggregate, directly or indirectly, 50 percent or more by one or more blocked persons is itself considered to be a blocked person." This is the case even if that entity does not appear on OFAC's List of Specially Designated Nationals and Blocked Persons ("SDN LIST").</cite>
+
+What has changed is the expectation of what diligence looks like around it. <cite index="17-11,17-12">OFAC has made clear that compliance is not just a check-the-box exercise, especially where there are any indicia of past sanctioned party involvement. Beyond the 50% Rule, the context of a transaction and pattern and practice of dealings are essential elements in effectively assessing and addressing sanctions risk.</cite>
+
+In practice, that means a clean SDN hit search is no longer sufficient on its own when other red flags are present — unusual payment routing, opaque ownership structures, last-minute changes to shipping addresses, or counterparties in jurisdictions with known evasion patterns.
+
+## What penalties actually look like
+
+<cite index="15-12">OFAC violation penalties in 2026 can reach up to $377,700 per civil violation under IEEPA (or twice the transaction value, whichever is greater), and up to $1 million per criminal violation plus 20 years imprisonment.</cite>
+
+The per-transaction structure is what makes OFAC penalties dangerous for ordinary companies. <cite index="15-19,15-20,15-21">OFAC adjusts its civil penalty caps annually for inflation. It is critical to understand that these penalties apply per transaction. A company that processed 100 prohibited transactions with a sanctioned counterpart could theoretically face up to $37.7 million in civil penalties under IEEPA alone. OFAC routinely aggregates violations across multiple transactions when calculating settlement amounts, which is why some enforcement actions reach into the hundreds of millions of dollars.</cite>
+
+And intent is not a defense. <cite index="15-14">Even unknowing violations can result in substantial fines under OFAC's strict liability standard.</cite>
+
+## What an OFAC sanctions screening program should include
+
+OFAC does not require a specific tool, but it does expect a coherent program. <cite index="16-11,16-12">An effective OFAC sanctions screening program operates across four layers: list management (ensuring your screening tool uses the most current SDN and consolidated lists, updated automatically), name matching (applying fuzzy logic to catch name variations, transliterations, and aliases), hit review (a documented process for investigating potential matches and clearing false positives), and transaction blocking (a mechanism to halt prohibited transactions pending review). OFAC does not mandate a specific screening tool, but expects that organizations choose solutions commensurate with their risk profile.</cite>
+
+A practical 2026 baseline:
+
+1. **Screen at onboarding.** Every new customer, vendor, distributor, investor, and partner should be screened before the first transaction. Document the result.
+2. **Re-screen on list updates.** SDN entries are added throughout the week. A point-in-time check at onboarding does not cover a counterparty designated six months later.
+3. **Use fuzzy name matching.** Transliterations from Arabic, Chinese, Cyrillic, and Spanish naming conventions, plus deliberate aliases, will not match exact-string searches. Fuzzy matching with manual review of close hits is the standard expectation.
+4. **Look at ownership, not just names.** The 50% Rule means a clean name screen of an entity tells you nothing if you have not checked who owns it.
+5. **Keep an audit trail.** <cite index="15-5,15-6">A robust, documented compliance program is one of OFAC's most heavily weighted mitigating factors — it can be the difference between a no-action determination and a multi-million dollar penalty.</cite> Every screening event, every cleared false positive, and every escalated hit should be logged with a timestamp and reviewer.
+
+## Who needs to be screening
+
+If your business touches any of the following, you have OFAC exposure:
+
+- **Cross-border payments** in any direction, in any currency, through any intermediary
+- **International customers**, including consumer subscriptions and SaaS users in sanctioned or partially sanctioned jurisdictions
+- **Exports of physical goods**, especially dual-use items
+- **Foreign vendors, contractors, or freelancers** paid through any channel
+- **Investors, LPs, or beneficial owners** with international footprints
+- **Donors, grantees, or beneficiaries** for non-profits operating overseas
+
+<cite index="15-10,15-11">Export-oriented businesses — including manufacturers, logistics companies, freight forwarders, and commodities traders — face OFAC risk when goods or services flow through sanctioned jurisdictions or reach sanctioned end-users. The dual-use nature of many industrial goods (technology, chemicals, mechanical equipment) means that exporters must conduct enhanced due diligence on ultimate end-users.</cite>
+
+## The cost of getting this wrong vs. getting it right
+
+The IMG Academy settlement, the GVA Capital action, and the TradeStation case all share a structural feature: in each one, the cost of building a screening program would have been a tiny fraction of the eventual penalty. OFAC has been explicit that a documented program is the single biggest mitigating factor it weighs.
+
+The inverse is also true. A company that handles 50 international transactions a month with no screening, no documentation, and no policy is sitting on aggregate exposure that can run into the millions if even a small percentage of those counterparties have sanctions nexus.
+
+Screening is cheap. Settlements are not.
+
+[Screen your first name free — takes 10 seconds](https://screenshield.dev/signup)
+
+---
+
+_Related: [How to Screen Against the Consolidated Screening List](/blog/how-to-screen-consolidated-screening-list) · [How to Screen Your Vendor List for Export Compliance](/blog/how-to-screen-vendor-list-export-compliance)_`,
+  },
 ];
 
 async function seed() {

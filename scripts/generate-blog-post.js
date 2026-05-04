@@ -116,7 +116,7 @@ async function callClaude(client, systemPrompt) {
   // Loop handles the rare case where the server-side search loop hits its iteration limit
   while (true) {
     const stream = client.messages.stream({
-      model: 'claude-opus-4-7',
+      model: 'claude-sonnet-4-6',
       max_tokens: 8192,
       tools: [{ type: 'web_search_20250305', name: 'web_search' }],
       system: [{
