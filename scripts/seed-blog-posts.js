@@ -121,7 +121,15 @@ Every business that operates internationally faces some version of this risk. Th
 
 Denied party screening doesn't require a compliance department or an enterprise software budget. It requires checking your counterparties against the right lists — every time — and keeping a record that you did.
 
-ScreenShield provides denied party screening against the full U.S. Consolidated Screening List — including BIS's Entity List, Denied Persons List, and OFAC's SDN list. Screen a name in seconds and download your audit trail. [Try it free at screenshield.dev](https://screenshield.dev/signup).`,
+ScreenShield provides denied party screening against the full U.S. Consolidated Screening List — including BIS's Entity List, Denied Persons List, and OFAC's SDN list. Screen a name in seconds and download your audit trail. [Try it free at screenshield.dev](https://screenshield.dev/signup).
+
+---
+
+_Related: [How to Screen Against the US Consolidated Screening List (CSL)](/blog/how-to-screen-consolidated-screening-list)_
+
+_Related: [How to Screen Your Vendor List for Export Compliance](/blog/how-to-screen-vendor-list-export-compliance)_
+
+_Related: [EAR vs ITAR — Which Export Regulations Apply to Your Business?](/blog/ear-vs-itar)_`,
   },
   {
     title: 'How to Screen Your Vendor List for Export Compliance: A Step-by-Step Guide',

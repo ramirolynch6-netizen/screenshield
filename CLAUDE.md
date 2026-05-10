@@ -179,4 +179,4 @@ A fire-and-forget middleware in `server.js` inserts into `page_views` on every G
 
 ### Deployment
 
-Deployed on Amazon Lightsail container service. Build command is `npm install` only — migrations must be run manually or via `npm run build` before deploying schema changes. SSL is disabled for `localhost` connections and enabled (with `rejectUnauthorized: false`) for all other hosts.
+Deployed via github actions from local changes to github repository and github actions. Application hosted on an Amazon Lightsail container service. Postgresql database lives in an Amazon Lightsail database. Build command is `npm install` only — migrations must be run manually or via `npm run build` before deploying schema changes. SSL is disabled for `localhost` connections and enabled (with `rejectUnauthorized: false`) for all other hosts.

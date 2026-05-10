@@ -29,7 +29,11 @@
 - [ ] **Gzip + static file caching** (`server.js`)
       Add `compression` middleware and cache headers for static assets in `public/`.
 
-### P3 — Nice to haves!
+### P3 — Nice to haves
 
 - [ ] **Structured logging**
       Replace `console.log` calls with `pino` or `winston` for JSON-formatted, queryable logs in production.
+
+### P4 - Sell Checklists in Google Sheets or PDF format
+- [ ] **Checklist Manifesto** 
+      Sell checklists based on Atul Gawande's book Checklist Manifesto. Basically the goal is to create systems.
