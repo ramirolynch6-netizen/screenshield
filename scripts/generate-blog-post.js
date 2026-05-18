@@ -180,7 +180,42 @@ async function callClaude(client, systemPrompt, keyword) {
     cleaned = match[0];
   }
 
-  return JSON.parse(cleaned);
+  return repairAndParse(cleaned);
+}
+
+// JSON.parse fails when the model emits unescaped " inside string values.
+// This function recovers by locating the content field boundaries explicitly,
+// escaping bare quotes within it, then re-parsing the reconstructed JSON.
+function repairAndParse(text) {
+  try {
+    return JSON.parse(text);
+  } catch (_) {}
+
+  const contentKeyIdx = text.indexOf('"content":');
+  const publishedAtIdx = text.lastIndexOf('"publishedAt"');
+  if (contentKeyIdx === -1 || publishedAtIdx === -1) {
+    throw new Error('Could not locate content/publishedAt fields in response');
+  }
+
+  let contentStart = contentKeyIdx + '"content":'.length;
+  while (contentStart < text.length && /\s/.test(text[contentStart])) contentStart++;
+  if (text[contentStart] !== '"') throw new Error('Unexpected character at content field start');
+  contentStart++;
+
+  let closingQuote = publishedAtIdx - 1;
+  while (closingQuote > contentStart && /[\s,]/.test(text[closingQuote])) closingQuote--;
+  if (text[closingQuote] !== '"') throw new Error('Could not find closing quote for content field');
+
+  const contentRaw = text.slice(contentStart, closingQuote);
+  // Escape bare double quotes (skip already-escaped ones)
+  const escapedContent = contentRaw.replace(/(?<!\\)"/g, '\\"');
+
+  const reconstructed =
+    text.slice(0, contentKeyIdx) +
+    '"content": "' + escapedContent + '"' +
+    text.slice(closingQuote + 1);
+
+  return JSON.parse(reconstructed);
 }
 
 function insertIntoSeedFile(post) {
