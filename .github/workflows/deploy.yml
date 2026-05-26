@@ -1,4 +1,4 @@
-name: Deploy to Lightsail
+name: Deploy to Hetzner
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ghcr.io/ramirolynch6-netizen/screenshield
 
 concurrency:
   group: deploy
@@ -15,21 +17,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      packages: write
+
     steps:
       - uses: actions/checkout@v4
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-2
-
-      - name: Install lightsailctl
-        run: |
-          sudo curl -Lo /usr/local/bin/lightsailctl \
-            "https://s3.us-west-2.amazonaws.com/lightsailctl/latest/linux-amd64/lightsailctl"
-          sudo chmod +x /usr/local/bin/lightsailctl
 
       - name: Validate required secrets
         env:
@@ -59,70 +52,28 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node scripts/seed-blog-posts.js
 
-      - name: Build Docker image
-        run: docker build -t screenshield:latest .
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Push image to Lightsail
-        id: push
-        run: |
-          aws lightsail push-container-image \
-            --service-name container-service-2 \
-            --label screenshield \
-            --image screenshield:latest
-          IMAGE_TAG=$(aws lightsail get-container-images \
-            --service-name container-service-2 \
-            --query 'containerImages[0].image' \
-            --output text)
-          echo "image=$IMAGE_TAG" >> $GITHUB_OUTPUT
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE_NAME }}:latest
 
-      - name: Deploy to Lightsail
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
-          APP_URL: ${{ secrets.APP_URL }}
-          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
-          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
-          IMAGE_TAG: ${{ steps.push.outputs.image }}
-        run: |
-          python3 - <<'EOF'
-          import json, os, subprocess
-
-          def env(key):
-            return os.environ.get(key, "").strip()
-
-          containers = {
-            "screenshield": {
-              "image": os.environ["IMAGE_TAG"].strip(),
-              "environment": {
-                "DATABASE_URL":          env("DATABASE_URL"),
-                "JWT_SECRET":            env("JWT_SECRET"),
-                "APP_URL":               env("APP_URL"),
-                "STRIPE_SECRET_KEY":     env("STRIPE_SECRET_KEY"),
-                "STRIPE_WEBHOOK_SECRET": env("STRIPE_WEBHOOK_SECRET"),
-                "INDEXNOW_KEY":          env("INDEXNOW_KEY"),
-                "ADMIN_SECRET":          env("ADMIN_SECRET"),
-              },
-              "ports": {"3000": "HTTP"}
-            }
-          }
-
-          endpoint = {
-            "containerName": "screenshield",
-            "containerPort": 3000,
-            "healthCheck": {
-              "path": "/",
-              "intervalSeconds": 10,
-              "timeoutSeconds": 5,
-              "successCodes": "200-499"
-            }
-          }
-
-          subprocess.run([
-            "aws", "lightsail", "create-container-service-deployment",
-            "--service-name", "container-service-2",
-            "--containers", json.dumps(containers),
-            "--public-endpoint", json.dumps(endpoint),
-          ], check=True)
-          EOF
+      - name: Deploy to Hetzner
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.HETZNER_HOST }}
+          username: root
+          key: ${{ secrets.HETZNER_SSH_KEY }}
+          script: |
+            cd /opt/screenshield
+            docker compose pull screenshield
+            docker compose up -d screenshield
+            docker image prune -f
