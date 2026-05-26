@@ -20,7 +20,7 @@ DATABASE_URL="postgresql://..." node scripts/seed-blog-posts.js
 
 There is no test suite and no linter configured.
 
-> **Note:** `npm run build` (used in CI) runs migrate + seeds a single post via `scripts/seed-cadence-blog-post.js`. To seed all posts locally, run `seed-blog-posts.js` directly as shown above.
+> **Note:** Migrations run automatically on container startup in production. To seed all posts in production, SSH into the server and run the seed command via `docker exec` (see Deployment section).
 
 ## Environment Variables
 
@@ -179,4 +179,37 @@ A fire-and-forget middleware in `server.js` inserts into `page_views` on every G
 
 ### Deployment
 
-Deployed via github actions from local changes to github repository and github actions. Application hosted on an Amazon Lightsail container service. Postgresql database lives in an Amazon Lightsail database. Build command is `npm install` only — migrations must be run manually or via `npm run build` before deploying schema changes. SSL is disabled for `localhost` connections and enabled (with `rejectUnauthorized: false`) for all other hosts.
+Deployed via GitHub Actions on every push to `main`. The app runs on a **Hetzner CPX11 VPS** (`5.78.215.55`) using Docker Compose. Caddy handles reverse proxy and automatic SSL via Let's Encrypt. PostgreSQL runs as a Docker container on the same VPS.
+
+**Stack on the VPS (`/opt/screenshield/`):**
+- `docker-compose.yml` — defines caddy, postgres, and screenshield services
+- `.env` — holds `POSTGRES_PASSWORD`, `JWT_SECRET`, and other secrets (never in git)
+- `Caddyfile` — Caddy config routing `screenshield.dev` to the app container
+
+**Deploy flow:**
+1. Push to `main` triggers the GitHub Actions workflow
+2. CI builds the Docker image and pushes it to GHCR (`ghcr.io/ramirolynch6-netizen/screenshield:latest`)
+3. CI SSHs into the VPS and runs `docker compose pull screenshield && docker compose up -d screenshield`
+
+**GitHub Actions secrets required:** `JWT_SECRET`, `HETZNER_HOST`, `HETZNER_SSH_KEY`
+
+**SSH into the server:**
+```bash
+ssh root@5.78.215.55 -i ~/.ssh/hetzner-screenshield
+```
+
+**Seeding blog posts (manual — not run in CI):**
+
+After merging a blog automation PR, SSH into the server and run:
+```bash
+docker exec screenshield-screenshield-1 node scripts/seed-blog-posts.js
+```
+This seeds new posts into the production database. The script is idempotent and skips existing slugs.
+
+**Adding a new blog post:**
+1. Write the content following the style guide below
+2. Add it to `scripts/seed-blog-posts.js`
+3. Merge to main (triggers deploy)
+4. SSH into the server and run the seed command above
+
+**Database migrations:** Migrations run automatically on container startup via `migrate.js`. To add a migration, create `migrations/{timestamp}_{name}.js`. SSL is disabled for container-to-container connections (`?sslmode=disable` in the connection string).
