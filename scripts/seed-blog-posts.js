@@ -1315,6 +1315,107 @@ The cost of building this is now far lower than the cost of a single OFAC inquir
 
 _Related: [OFAC Screening: The 2026 Guide](/blog/ofac-screening-2026-guide) · [Restricted Party Screening: 2026 Guide](/blog/restricted-party-screening-2026-guide) · [How to Screen the Consolidated Screening List](/blog/how-to-screen-consolidated-screening-list)_`,
   },
+  {
+    title: "Denied Party Screening Software: 2026 Buyer's Guide",
+    slug: "denied-party-screening-software-buyers-guide",
+    meta_description: "How to evaluate denied party screening software in 2026: features, pricing, list coverage, and the regulatory changes that should drive your buying decision.",
+    published: true,
+    content: `# Denied Party Screening Software: 2026 Buyer's Guide
+
+If you're evaluating denied party screening software in 2026, the stakes have changed. The Bureau of Industry and Security expanded its restricted party perimeter with a new affiliates rule, OFAC keeps issuing seven- and eight-figure settlements against companies whose screening controls failed, and the market is now flooded with tools ranging from $50/month SaaS to six-figure enterprise platforms.
+
+This guide walks through what actually matters when you're choosing a tool — list coverage, matching accuracy, audit trail, integration, and price — and which 2026 regulatory shifts should change how you score vendors.
+
+## Why screening software matters more in 2026
+
+The regulatory surface area expanded sharply this year. <cite index="18-1">BIS released an interim final rule introducing a 50% ownership threshold rule for the Entity List and Military End-User List, a change expected to drastically increase the number of companies subject to stringent export licensing restrictions.</cite> <cite index="18-10">BIS is also adopting the rule — which it calls the "Affiliates rule" — for export transactions involving certain parties sanctioned by OFAC, aligning OFAC's 50% rule more closely with the new EAR restrictions.</cite>
+
+In plain English: the universe of restricted parties is no longer just the names on the list. It now includes every entity those listed parties own 50% or more of, directly or indirectly. Manual screening against the published lists alone is no longer sufficient.
+
+Enforcement followed. <cite index="14-1,14-2,14-3">In February 2026, OFAC announced a settlement with IMG Academy for alleged violations of U.S. sanctions regulations after the school accepted tuition payments from individuals and entities linked to sanctioned parties, including those associated with a Mexican drug cartel. The enforcement action resulted in a substantial monetary penalty and required remedial compliance measures.</cite> <cite index="14-5">OFAC found that the school failed to implement adequate screening and due diligence procedures to identify and block prohibited transactions.</cite>
+
+And the price of getting it wrong keeps climbing. <cite index="13-19">OFAC violation penalties in 2026 can reach up to $377,700 per civil violation under IEEPA (or twice the transaction value, whichever is greater), and up to $1 million per criminal violation plus 20 years imprisonment.</cite>
+
+## The five features that actually matter
+
+Vendor marketing pages list dozens of features. Most are noise. These five drive whether the tool actually protects you.
+
+### 1. List coverage and update frequency
+
+At minimum, a screening tool must cover the U.S. Consolidated Screening List. <cite index="8-7,8-8">The CSL includes lists from BIS (Denied Persons List, Entity List, Unverified List, Military End-User List), DDTC (Statutorily Debarred Parties), and OFAC (Specially Designated Nationals and certain non-SDN lists).</cite>
+
+If you sell internationally, you also need EU, UN, and UK lists. Enterprise platforms cover 300+ lists, but most exporters don't need that breadth — they need the U.S. lists updated within 24 hours of publication and a clear changelog.
+
+**Ask the vendor:** How often do you sync each list? What's the maximum lag between a government update and your platform reflecting it? Do you maintain a public update log?
+
+### 2. Fuzzy matching and alias handling
+
+Sanctioned parties don't volunteer their listed names. They use transliterations, aliases, and front companies. <cite index="19-13,19-14,19-15">Regulators have cited three recurring themes in 2026 enforcement: stale or incomplete list coverage, with institutions failing to ingest lists consistently or update within a supervisorily acceptable window; and inadequate handling of transliteration, aliases and corporate group structures.</cite>
+
+A good tool runs trigram or phonetic similarity against the full name field plus all known aliases. A bad tool does exact-match string comparison and misses anything with a typo or character substitution.
+
+**Ask the vendor:** Can I tune the match threshold? Do you screen against aliases by default? Show me how you'd handle a transliterated Cyrillic name.
+
+### 3. Audit trail and record retention
+
+This is the feature that matters when regulators show up. <cite index="8-3,8-4,8-5,8-6">Screenings should be automatically stored in an audit trail so you have a record of your export compliance efforts. This is especially important if your company gets audited by the Office of Export Enforcement, the FBI, or another agency with jurisdiction over exports. Most U.S. export regulations require that you maintain records of your screenings for at least five years, although recent updates to the OFAC regulations now set a minimum 10-year timeframe. Being able to provide a history of your denied party screenings will help demonstrate due diligence, which BIS says is a "strong mitigating factor" that can protect you from fines or penalties in cases where an export violation may have occurred.</cite>
+
+**Ask the vendor:** Can I export every screening I've ever run as a PDF or CSV? Do you store the list version that was screened against, not just the result? What's your data retention policy?
+
+### 4. Ownership intelligence (the 50% rule)
+
+This is the 2026 differentiator. <cite index="19-22,19-23,19-24,19-25,19-26">Ownership-based sanctions exposure is the single most complex area of recent enforcement. The 50 per cent rule in OFAC guidance, combined with aggregation rules under EU regulations, creates situations where non-designated entities are nonetheless sanctioned by operation of law. Institutions that screen only against literal list entries will systematically miss these exposures. Comprehensive ownership intelligence, refreshed frequently and integrated with screening logic, is no longer optional. Regulators are explicit that a programme which cannot identify indirect ownership through multi-layer structures is not fit for purpose in the current threat environment.</cite>
+
+Few tools handle this well. Most either ignore ownership entirely or charge a heavy premium for UBO data. Ask explicitly.
+
+### 5. API and batch screening
+
+If you're screening more than a handful of names per week, manual entry into a web UI doesn't scale. You need a REST API to integrate with your CRM or order management system, and batch upload for quarterly customer/vendor re-screens.
+
+**Ask the vendor:** What's the API rate limit? Is batch screening included or a paid add-on? What's the per-screen cost at my volume?
+
+## Pricing tiers in the 2026 market
+
+The market splits roughly into three tiers.
+
+| Tier | Annual cost | Target buyer |
+|------|-------------|--------------|
+| Lightweight SaaS | $500–$5,000 | SMB exporters, freight forwarders, small manufacturers |
+| Mid-market | $10,000–$50,000 | Regional exporters, mid-size distributors |
+| Enterprise | $100,000+ | Multinationals, ERP-integrated workflows |
+
+<cite index="2-24">Enterprise platforms like Descartes Visual Compliance use custom enterprise subscription pricing that typically starts at $100,000+ annually based on modules, users, and volume.</cite> That's a fit for a Fortune 1000 with SAP integration needs. It's overkill for a 20-person exporter running 200 screenings a month.
+
+The most common mistake: buying enterprise software for SMB needs. The implementation drags on for months, the team never adopts it, and the compliance program ends up worse than it was with spreadsheets.
+
+## Red flags when evaluating vendors
+
+- **No public list update log.** If they won't tell you when they last synced the Entity List, assume the answer is "we don't know."
+- **Flat-fee "unlimited" pricing with no API.** Usually means the tool is designed to discourage volume, which is the opposite of what you want.
+- **No audit trail export.** If you can't get your screening history out in CSV or PDF, you have no defensible record.
+- **No 50% rule guidance.** In 2026, this is table stakes.
+- **Implementation timeline measured in months.** For SMB use cases, a screening tool should be live in a day. If a vendor quotes you six months, they're selling you the wrong product.
+
+## What the recent enforcement record tells you
+
+<cite index="18-2,18-3">In July 2025, California-based electronic design automation firm Cadence agreed to pay more than $140 million in combined civil fines, criminal penalties and forfeitures after the U.S. said it violated export controls against China. The company pleaded guilty to illegally exporting EDA hardware, software and semiconductor design intellectual property technology to Chinese entities, including a university and company on the Entity List.</cite>
+
+<cite index="13-4">The TradeStation Securities case in 2026, settling for $1.1 million, demonstrates that securities platforms face the same screening obligations as banks.</cite>
+
+The pattern: it's not just defense contractors and banks anymore. Schools, brokerages, and tech companies are all getting hit. If you ship physical goods, transfer technical data, accept international payments, or onboard foreign customers, you're in scope.
+
+## How ScreenShield fits
+
+ScreenShield is built for the SMB and mid-market segment that's underserved by enterprise platforms. We cover the full U.S. Consolidated Screening List, refresh every 12 hours, use PostgreSQL trigram similarity for fuzzy matching, store every screening with a 7-year audit trail, and expose a REST API on every paid plan. Pricing starts at $0 for the free tier and $49/month for Pro.
+
+No six-month implementation. No $100k contract. Sign up, paste a name, get a result in 10 seconds.
+
+[Screen your first name free — takes 10 seconds](https://screenshield.dev/signup)
+
+---
+
+_Related: [Restricted Party Screening: 2026 Guide](/blog/restricted-party-screening-2026-guide) · [OFAC Screening 2026 Guide](/blog/ofac-screening-2026-guide) · [How to Screen Your Vendor List for Export Compliance](/blog/how-to-screen-vendor-list-export-compliance)_`,
+  },
 ];
 
 async function seed() {
