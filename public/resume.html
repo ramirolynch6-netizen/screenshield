@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramiro Lynch — Resume</title>
+    <meta name="robots" content="noindex">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --accent: #22d3ee;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            color: var(--text-primary);
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ── Print bar (screen only) ── */
+        .print-bar {
+            background: #0a0e17;
+            color: #94a3b8;
+            padding: 0.75rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .print-bar a {
+            color: #94a3b8;
+        }
+
+        .print-bar a:hover { color: #f1f5f9; }
+
+        .print-btn {
+            background: #22d3ee;
+            color: #0a0e17;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .print-btn:hover { opacity: 0.85; }
+
+        /* ── Resume sheet ── */
+        .sheet {
+            max-width: 760px;
+            margin: 2rem auto;
+            background: white;
+            padding: 3rem 3.5rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        /* ── Header ── */
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--text-primary);
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .resume-name {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .resume-title {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .resume-contact {
+            text-align: right;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ── Sections ── */
+        .section + .section { margin-top: 1.5rem; }
+
+        .section-heading {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Summary */
+        .summary-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* Experience */
+        .job + .job { margin-top: 1.25rem; }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .job-company {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .job-dates {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .job-bullets {
+            list-style: none;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .job-bullets li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding-left: 1rem;
+            position: relative;
+            line-height: 1.55;
+        }
+
+        .job-bullets li::before {
+            content: '·';
+            position: absolute;
+            left: 0.15rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.6rem 2rem;
+        }
+
+        .skill-row {
+            display: flex;
+            gap: 0.4rem;
+            align-items: baseline;
+        }
+
+        .skill-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            min-width: 80px;
+        }
+
+        .skill-value {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Education */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .edu-item + .edu-item { margin-top: 0.6rem; }
+
+        .edu-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .edu-degree {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .edu-dates {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Projects */
+        .project-item + .project-item { margin-top: 0.75rem; }
+
+        .project-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-top: 0.2rem;
+        }
+
+        .project-url {
+            font-size: 0.8rem;
+            color: #0ea5e9;
+        }
+
+        /* ── Print styles ── */
+        @media print {
+            body { background: white; }
+            .print-bar { display: none; }
+            .sheet {
+                margin: 0;
+                padding: 1.75rem 2rem;
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            @page { margin: 0.6in 0.5in; size: letter; }
+        }
+
+        @media (max-width: 600px) {
+            .sheet { padding: 2rem 1.5rem; margin: 1rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .resume-contact { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-bar">
+        <span>← <a href="/">Back to portfolio</a></span>
+        <button class="print-btn" onclick="window.print()">Save as PDF</button>
+    </div>
+
+    <div class="sheet">
+
+        <div class="resume-header">
+            <div>
+                <div class="resume-name">Ramiro Lynch</div>
+                <div class="resume-title">Software Engineer — Trade Compliance</div>
+            </div>
+            <div class="resume-contact">
+                ramirolynch6@gmail.com<br>
+                630-936-6459<br>
+                Chicago, IL<br>
+                linkedin.com/in/rlynch2/<br>
+                github.com/ramirolynch
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">Summary</div>
+            <p class="summary-text">
+                Software engineer with logistics and trade-compliance domain experience. 10+ years as a Trade Compliance Analyst
+                and Auditor at a major international logistics company, followed by backend software engineering on the same systems.
+                Understands both the regulatory requirements and the technical implementation — backend Java services, CI/CD pipelines,
+                PostgreSQL, REST APIs. Built Screenshield.dev, a denied-party screening SaaS, as a side project.
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">Experience</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Software Engineer</div>
+                        <div class="job-company">Kuehne + Nagel, Inc. · Chicago, IL (Remote)</div>
+                    </div>
+                    <div class="job-dates">Jul 2022 — Present</div>
+                </div>
+                <ul class="job-bullets">
+                    <li>Develop and maintain backend Java services persisting to PostgreSQL; deploy daily via GitLab CI and Jenkins pipelines.</li>
+                    <li>Integrate services with internal APIs and databases; write unit and integration tests with JUnit and Mockito.</li>
+                    <li>Provide technical support for production systems; participate in sprint planning and standups in Jira.</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Trade Compliance Analyst / Auditor</div>
+                        <div class="job-company">Kuehne + Nagel, Inc. · Chicago, IL</div>
+                    </div>
+                    <div class="job-dates">Feb 2012 — Jun 2022</div>
+                </div>
+                <ul class="job-bullets">
+                    <li>Led national roll-out of audit management web application across 50+ branches; delivered training and change management.</li>
+                    <li>Designed and administered compliance workflows and LMS training; translated CBTs for multi-lingual rollout.</li>
+                    <li>Performed compliance audits and implemented process controls, validation checks, and operational guardrails for regulatory risk mitigation.</li>
+                    <li>Developed process documentation and system integration requirements between compliance tools and enterprise systems.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">Skills</div>
+            <div class="skills-grid">
+                <div class="skill-row">
+                    <span class="skill-label">Languages</span>
+                    <span class="skill-value">Java, Python, JavaScript, Node.js</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-label">Cloud</span>
+                    <span class="skill-value">AWS, Docker, Jenkins, GitLab CI</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-label">Frameworks</span>
+                    <span class="skill-value">Spring Boot, Express</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-label">Data</span>
+                    <span class="skill-value">PostgreSQL, SQL, REST APIs</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-label">Testing</span>
+                    <span class="skill-value">JUnit, Mockito, integration testing</span>
+                </div>
+                <div class="skill-row">
+                    <span class="skill-label">Tools</span>
+                    <span class="skill-value">IntelliJ IDEA, DBeaver, Jira, Git</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">Projects</div>
+
+            <div class="project-item">
+                <div class="project-name">Screenshield.dev</div>
+                <div class="project-desc">Denied-party screening SaaS. Full-stack Node.js/Express app that screens entities against U.S. government denied party lists (OFAC SDN, BIS Entity List, and more) using PostgreSQL trigram similarity search. Includes Stripe billing, batch screening, audit trail, and an SSR blog. Deployed on Hetzner VPS with Docker + Caddy.</div>
+                <div class="project-url">screenshield.dev</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-name">Content Writing Automation</div>
+                <div class="project-desc">Consumed X.com feeds and OpenAI API to generate, refine, and publish content automatically. Implemented ingestion, prompt engineering workflow, rate-limit handling, and content-safety checks.</div>
+                <div class="project-url">github.com/ramirolynch/twitterbot</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">Education</div>
+
+            <div class="edu-item">
+                <div>
+                    <div class="edu-name">Robert Morris College</div>
+                    <div class="edu-degree">B.S. Business Management · GPA 4.0</div>
+                </div>
+                <div class="edu-dates">2003 — 2006</div>
+            </div>
+
+            <div class="edu-item">
+                <div>
+                    <div class="edu-name">Grand Circus</div>
+                    <div class="edu-degree">JavaScript Bootcamp</div>
+                </div>
+                <div class="edu-dates">2021 — 2022</div>
+            </div>
+
+            <div class="edu-item">
+                <div>
+                    <div class="edu-name">HarvardX (CS50)</div>
+                    <div class="edu-degree">Web Programming with Python &amp; JavaScript</div>
+                </div>
+                <div class="edu-dates">2020 — 2021</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

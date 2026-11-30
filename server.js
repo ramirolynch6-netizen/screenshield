@@ -125,9 +125,6 @@ app.get('/sitemap.xml', async (req, res) => {
   // Static pages
   const staticPages = [
     { url: '/', priority: '1.0', changefreq: 'weekly' },
-    { url: '/pricing', priority: '0.95', changefreq: 'monthly' },
-    { url: '/screen', priority: '0.9', changefreq: 'monthly' },
-    { url: '/batch-screen', priority: '0.85', changefreq: 'monthly' },
     { url: '/blog', priority: '0.8', changefreq: 'daily' },
     { url: '/glossary', priority: '0.75', changefreq: 'monthly' },
   ];
@@ -197,15 +194,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // ─── API Routes ───────────────────────────────────────────────────────────────
 
-const authRoutes = require('./routes/auth');
-app.use('/api', authRoutes);
-
-const screeningRoutes = require('./routes/screening');
-app.use('/api', screeningRoutes);
-
-const stripeRoutes = require('./routes/stripe');
-app.use('/api', stripeRoutes);
-
 const blogRoutes = require('./routes/blog');
 app.use(blogRoutes);
 
@@ -216,16 +204,6 @@ const analyticsRoutes = require('./routes/analytics');
 app.use(analyticsRoutes);
 
 // ─── Page Routes ──────────────────────────────────────────────────────────────
-
-// Screening app page
-app.get('/screen', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'screen.html'));
-});
-
-// Audit trail / history page
-app.get('/history', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'history.html'));
-});
 
 // Blog listing page
 app.get('/blog', (req, res) => {
@@ -293,42 +271,14 @@ app.get('/blog/:slug', async (req, res) => {
   }
 });
 
-// Batch screening page
-app.get('/batch-screen', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'batch-screen.html'));
-});
-
-// Auth pages (public)
-app.get('/login', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'login.html'));
-});
-
-app.get('/signup', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'signup.html'));
-});
-
-// Account page (protected client-side)
-app.get('/account', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'account.html'));
-});
-
-// Password reset pages (public)
-app.get('/forgot-password', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'forgot-password.html'));
-});
-
-app.get('/reset-password', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'reset-password.html'));
+// Resume page (print-to-PDF)
+app.get('/resume', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'resume.html'));
 });
 
 // Admin panel (noindex is set in HTML <head>)
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
-});
-
-// Pricing page
-app.get('/pricing', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'pricing.html'));
 });
 
 // Landing page with analytics beacon injected
@@ -394,18 +344,5 @@ app.listen(port, () => {
   // Ping search engines on startup (catches any content missed since last ping)
   setTimeout(() => {
     pingAllEngines().catch(err => console.warn('[SEO Ping] Startup ping failed:', err.message));
-  }, 5000); // Wait 5s so server is fully ready before pinging
-
-  // Load CSL data in background after server starts
-  const { loadCSLData } = require('./services/csl-data-loader');
-  loadCSLData(pool).then(result => {
-    if (result.skipped) {
-      console.log(`[CSL] Data already loaded (${result.entries} entries)`);
-    } else if (result.imported) {
-      console.log(`[CSL] Loaded ${result.imported} screening list entries`);
-    }
-  }).catch(err => {
-    console.error('[CSL] Failed to load screening data:', err.message);
-    console.error('[CSL] Screening will be unavailable until data is loaded. POST /api/csl/refresh to retry.');
-  });
+  }, 5000);
 });
