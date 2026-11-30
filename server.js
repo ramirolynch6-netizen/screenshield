@@ -26,7 +26,7 @@ app.set('trust proxy', 1);
 
 app.use((req, res, next) => {
   if (req.hostname === 'screenshield.polsia.app') {
-    return res.redirect(301, `https://screenshield.dev${req.url}`);
+    return res.redirect(301, `https://ramirolynch.com${req.url}`);
   }
   next();
 });
@@ -113,14 +113,14 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://screenshield.dev/sitemap.xml`
+Sitemap: https://ramirolynch.com/sitemap.xml`
   );
 });
 
 // ─── sitemap.xml (dynamic) ────────────────────────────────────────────────────
 
 app.get('/sitemap.xml', async (req, res) => {
-  const baseUrl = 'https://screenshield.dev';
+  const baseUrl = 'https://ramirolynch.com';
 
   // Static pages
   const staticPages = [
@@ -166,7 +166,7 @@ ${urls}
 });
 
 // ─── IndexNow key file (Bing/Yandex ownership verification) ───────────────────
-// Must be served at https://screenshield.dev/{key}.txt
+// Must be served at https://ramirolynch.com/{key}.txt
 // Key is stable across restarts (env var INDEXNOW_KEY or hardcoded default).
 
 const { INDEXNOW_KEY, pingAll: pingAllEngines } = require('./services/search-engine-ping');
